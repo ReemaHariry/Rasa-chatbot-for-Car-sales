@@ -113,11 +113,12 @@ to exit the conversation `CTRL+C`
   - `year`
 - **Responses:**
   - Added `utter_ask_car_make`, `utter_ask_car_model`, `utter_ask_year` for slot-filling.
-- **Actions:**
-  - `action_show_available_models` 
-  - `action_schedule_test_drive`
-  - `action_provide_car_features` 
 
+### 📄 actions/
+- Each custom action is in its own file for clarity and maintainability.
+- **`action_show_available_models.py`**: Fetches and displays available car models for a given make using the NHTSA vehicle API.
+- **`action_provide_car_price.py`**: Looks up and provides the price of a car based on make and model from a CSV file (`car_prices_rasabot.csv`).
+- **`action_provide_car_features.py`**: Reads from a CSV (`uae_used_cars_10k.csv`) and provides features/specs (mileage, body type, cylinders, transmission, fuel type, color, description) for a given make, model, and year.
 
 ### 📄 stories.yml
 - Added stories for all slot-filling scenarios:

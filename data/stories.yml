@@ -1,0 +1,222 @@
+version: "3.1"
+
+stories:
+
+- story: happy path
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_great
+  - action: utter_happy
+
+- story: sad path 1
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_unhappy
+  - action: utter_cheer_up
+  - action: utter_did_that_help
+  - intent: affirm
+  - action: utter_happy
+
+- story: sad path 2
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_unhappy
+  - action: utter_cheer_up
+  - action: utter_did_that_help
+  - intent: deny
+  - action: utter_goodbye
+
+- story: bot challenge
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+- story: show car models
+  steps:
+    - intent: inquire_model
+    - action: utter_ask_car_make
+    - intent: inquire_model
+      entities:
+        - car_make: "Honda"
+    - slot_was_set:
+        - car_make: "Honda"
+    - action: action_show_available_models 
+
+- story: ask price with make and model provided
+  steps:
+    - intent: ask_price
+      entities:
+        - car_make: "BMW"
+        - car_model: "M2 CS"
+    - slot_was_set:
+        - car_make: "BMW"
+        - car_model: "M2 CS"
+    - action: action_provide_car_price
+
+- story: ask price with only make provided
+  steps:
+    - intent: ask_price
+      entities:
+        - car_make: "Toyota"
+    - slot_was_set:
+        - car_make: "Toyota"
+    - action: action_provide_car_price
+    - intent: ask_price
+      entities:
+        - car_model: "Camry"
+    - slot_was_set:
+        - car_model: "Camry"
+    - action: action_provide_car_price
+
+- story: ask price with only model provided
+  steps:
+    - intent: ask_price
+      entities:
+        - car_model: "Camry"
+    - slot_was_set:
+        - car_model: "Camry"
+    - action: action_provide_car_price
+    - intent: ask_price
+      entities:
+        - car_make: "Toyota"
+    - slot_was_set:
+        - car_make: "Toyota"
+    - action: action_provide_car_price   
+
+- story: ask price without providing the model or make
+  steps:
+    - intent: ask_price
+    - action: action_provide_car_price
+    - intent: ask_price
+      entities:
+        - car_make: "Toyota"
+        - car_model: "Camry"
+    - slot_was_set:
+        - car_make: "Toyota"
+        - car_model: "Camry"
+    - action: action_provide_car_price  
+
+- story: schedule test drive with model provided
+  steps:
+  - intent: schedule_test_drive
+  - slot_was_set:
+      - car_model: "Honda Accord"
+  - action: action_schedule_test_drive
+
+- story: schedule test drive without model
+  steps:
+  - intent: schedule_test_drive
+  - action: action_schedule_test_drive
+  - action: utter_ask_car_model
+
+- story: schedule test drive after user inputs model
+  steps:
+  - intent: schedule_test_drive
+  - action: action_schedule_test_drive
+  - action: utter_ask_car_model
+  - intent: schedule_test_drive
+  - slot_was_set:
+      - car_model: "Ford Mustang"
+
+
+- story: ask about dealership
+  steps:
+  - intent: ask_dealership
+  - action: utter_dealership_info
+
+- story: ask about warranty
+  steps:
+  - intent: ask_warranty
+  - action: utter_warranty_info
+
+- story: ask about maintenance
+  steps:
+  - intent: ask_maintenance
+  - action: utter_maintenance_info
+
+- story: ask about availability
+  steps:
+  - intent: ask_availability
+  - action: utter_availability_info
+
+- story: ask about features with all info
+  steps:
+  - intent: ask_features
+    entities:
+      - car_make: "Toyota"
+      - car_model: "Camry"
+      - year: "2016"
+  - slot_was_set:
+      - car_make: "Toyota"
+      - car_model: "Camry"
+      - year: "2016"
+  - action: action_provide_car_features
+
+- story: ask about features missing year
+  steps:
+  - intent: ask_features
+    entities:
+      - car_make: "Toyota"
+      - car_model: "Camry"
+  - slot_was_set:
+      - car_make: "Toyota"
+      - car_model: "Camry"
+  - action: action_provide_car_features
+  - action: utter_ask_year
+  - intent: inform
+    entities:
+      - year: "2016"
+  - slot_was_set:
+      - year: "2016"
+  - action: action_provide_car_features
+
+- story: ask about features missing make and model
+  steps:
+  - intent: ask_features
+    entities:
+      - year: "2016"
+  - slot_was_set:
+      - year: "2016"
+  - action: action_provide_car_features
+  - action: utter_ask_car_make
+  - intent: inform
+    entities:
+      - car_make: "Toyota"
+  - slot_was_set:
+      - car_make: "Toyota"
+  - action: action_provide_car_features
+  - action: utter_ask_car_model
+  - intent: inform
+    entities:
+      - car_model: "Camry"
+  - slot_was_set:
+      - car_model: "Camry"
+  - action: action_provide_car_features
+
+- story: ask about features with only model
+  steps:
+  - intent: ask_features
+    entities:
+      - car_model: "Camry"
+  - slot_was_set:
+      - car_model: "Camry"
+  - action: action_provide_car_features
+  - action: utter_ask_car_make
+  - intent: inform
+    entities:
+      - car_make: "Toyota"
+  - slot_was_set:
+      - car_make: "Toyota"
+  - action: action_provide_car_features
+  - action: utter_ask_year
+  - intent: inform
+    entities:
+      - year: "2016"
+  - slot_was_set:
+      - year: "2016"
+  - action: action_provide_car_features
+
+

@@ -1,3 +1,4 @@
 .rasa/cache/
 __pycache__/
 *.pyc
+models/

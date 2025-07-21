@@ -125,7 +125,7 @@ nlu:
   
   
 
-- intent: inquire_model
+- intent: available_models
   examples: |
     - "Can you show me your available cars?"
     - "Do you sell [Toyota](car_make) or [BMW](car_make)?"
@@ -176,6 +176,20 @@ nlu:
     - schedule test drive for [Honda](car_make) [Accord](car_model)
     - book test drive for [Nissan](car_make) [Sunny](car_model)
     - schedule test drive for [Kia](car_make) [Sportage](car_model)
+    - My name is [John Doe](user_name) and I want to schedule a test drive
+    - Book a test drive for me, my name is [Sarah](user_name)
+    - I want to book a test drive, my phone number is [1234567890](phone_number)
+    - Can I schedule a test drive for [2023-08-15](test_drive_date)?
+    - Please book a test drive for [Ali](user_name) on [2023-09-01](test_drive_date)
+    - My phone is [9876543210](phone_number), I want to test drive a car
+    - I want to test drive a [Toyota](car_make) [Camry](car_model) on [2023-10-10](test_drive_date)
+    - Book a test drive for [Ahmed](user_name), phone [555123456](phone_number), on [2023-11-20](test_drive_date)
+    - i want to book car [toyota](car_make) [yaris](car_model) [2020](year)
+    - i'd like to book a test drive for a [toyota](car_make) [corolla](car_model) [2021](year)
+    - can I book a test drive for a [kia](car_make) [sorento](car_model)? my name is [reema](user_name)
+    - schedule a test drive for [honda](car_make) [civic](car_model), my phone is [01123456789](phone_number)
+    - i want to book car [toyota](car_make) [yaris](car_model) [2020](year) , my name is [reema](user_name) , phone is [01123456789](phone_number)
+    - i want to schedule a test drive for [toyota](car_make) [yaris](car_model) [2020](year) , name is [reema](user_name) and [012345672](phone_number)
  
 
 - intent: ask_features

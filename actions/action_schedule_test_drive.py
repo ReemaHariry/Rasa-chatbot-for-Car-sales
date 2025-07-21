@@ -1,39 +1,49 @@
 from typing import Any, Text, Dict, List
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
-import pandas as pd
-from rasa_sdk.events import SlotSet
+from rasa_sdk.events import SlotSet, EventType
 
 class ActionScheduleTestDrive(Action):
     def name(self) -> Text:
         return "action_schedule_test_drive"
 
-    def run(self, dispatcher: CollectingDispatcher,
-            tracker: Tracker,
-            domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-        car_model = next((entity.get('value') for entity in tracker.latest_message.get('entities', []) 
-                         if entity.get('entity') == 'car_model'), None)
-        test_drive_time = next((entity.get('value') for entity in tracker.latest_message.get('entities', []) 
-                               if entity.get('entity') == 'test_drive_time'), None)
+    def run(
+        self,
+        dispatcher: CollectingDispatcher,
+        tracker: Tracker,
+        domain: Dict[Text, Any]) -> List[EventType]:
+
+
+        user_name = tracker.get_slot("user_name")
+        phone_number = tracker.get_slot("phone_number")
+        car_make = tracker.get_slot("car_make")
+        car_model = tracker.get_slot("car_model")
+        test_drive_date = tracker.get_slot("test_drive_date")
+
+        missing_slots = []
+        if not user_name:
+            missing_slots.append("user_name")
+        if not phone_number:
+            missing_slots.append("phone_number")
+        if not car_make:
+            missing_slots.append("car_make")
         if not car_model:
-            car_model = tracker.get_slot('car_model')
-        if not test_drive_time:
-            test_drive_time = tracker.get_slot('test_drive_time')
-        # Load availability from CSV
-        df = pd.read_csv("actions/car_test_drive_availability.csv")
-        available_times = df[df['Car Model'].str.lower() == str(car_model).lower()]['Available Time'].tolist()
-        if not car_model:
-            dispatcher.utter_message(text="Which car model are you interested in?")
-            return []
-        if not test_drive_time:
-            if available_times:
-                dispatcher.utter_message(text=f"Available times for {car_model}: {', '.join(available_times)}")
-            else:
-                dispatcher.utter_message(text=f"No availability found for {car_model}.")
-            return []
-        if test_drive_time in available_times:
-            dispatcher.utter_message(text=f"Your test drive for the {car_model} at {test_drive_time} is booked!")
-            # Optionally, remove this time from the CSV to prevent double booking
-        else:
-            dispatcher.utter_message(text=f"{car_model} is not available at {test_drive_time}. Available times: {', '.join(available_times)}")
-        return [] 
+            missing_slots.append("car_model")
+        if not test_drive_date:
+            missing_slots.append("test_drive_date")
+
+        if missing_slots:
+            
+            slot = missing_slots[0]
+            dispatcher.utter_message(response=f"utter_ask_{slot}")
+            return [SlotSet(slot, None)]
+
+       
+        dispatcher.utter_message(
+            text=(
+                f" Your test drive for the {car_make} {car_model} "
+                f"on {test_drive_date} has been scheduled. We will contact you at {phone_number}."
+            )
+        )
+        
+        return []

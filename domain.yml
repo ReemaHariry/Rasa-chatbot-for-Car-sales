@@ -9,19 +9,19 @@ intents:
   - mood_unhappy
   - bot_challenge
   - ask_price
-  - inquire_model
+  - available_models
   - schedule_test_drive
   - ask_features
   - ask_dealership
-  - ask_warranty
-  - ask_maintenance
-  - ask_availability
   - inform
 
 entities:
   - car_make
   - car_model
   - year
+  - user_name
+  - phone_number
+  - test_drive_date
 
 slots:
   car_make:
@@ -41,6 +41,27 @@ slots:
     mappings:
       - type: from_entity
         entity: year
+
+  user_name:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: user_name
+      - type: from_text
+
+  phone_number:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: phone_number
+      - type: from_text
+
+  test_drive_date:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: test_drive_date
+      - type: from_text
   
   original_intent:
     type: text
@@ -52,6 +73,7 @@ actions:
   - action_provide_car_price 
   - action_schedule_test_drive
   - action_provide_car_features
+  - action_provide_car
 
 responses:
   utter_greet:
@@ -82,29 +104,17 @@ responses:
   utter_ask_year:
   - text: "Which year of the car are you interested in?"
 
-  utter_provide_car_price:
-  - text: "The price is $20,000."
-
-  utter_available_models:
-  - text: "We have the following car models available: Toyota Camry, BMW X5, Honda Accord, Hyundai Elantra, Ford Mustang, Chevrolet Malibu, Mercedes-Benz C-Class, Audi A4, Nissan Sunny, Kia Sportage."
-
-  utter_confirm_test_drive:
-  - text: "Perfect! Your test drive has been scheduled. Our team will contact you within 24 hours to confirm the appointment details."
-
-  utter_features_info:
-  - text: "Our cars come with standard features including air conditioning, power windows, Bluetooth connectivity, and safety features. Premium models include additional features like leather seats, navigation, and advanced driver assistance systems."
-
   utter_dealership_info:
   - text: "We're located at Smart Village. We're open Sunday to Thursday 9 AM - 6 PM."
 
-  utter_warranty_info:
-  - text: "All our cars come with a 3-year/36,000-mile basic warranty and 5-year/60,000-mile powertrain warranty. Extended warranty options are also available."
+  utter_ask_user_name:
+  - text: "May I have your name for the test drive booking?"
 
-  utter_maintenance_info:
-  - text: "We provide comprehensive maintenance services including oil changes, tire rotations, and full service. Our service center is open Sunday to Thursday 9 AM - 6 PM."
+  utter_ask_phone_number:
+  - text: "What is your phone number so we can contact you?"
 
-  utter_availability_info:
-  - text: "Most of our models are available in stock. For specific models, we can check availability and arrange delivery within 1-2 weeks."
+  utter_ask_test_drive_date:
+  - text: "Which date would you like to schedule your test drive?"
 
 session_config:
   session_expiration_time: 60

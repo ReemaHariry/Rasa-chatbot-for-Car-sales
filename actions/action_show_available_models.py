@@ -11,7 +11,9 @@ class ActionShowAvailableModels(Action):
     def run(self, dispatcher: CollectingDispatcher,
             tracker: Tracker,
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
+        
         car_make = tracker.get_slot("car_make") 
+
         if not car_make:
             dispatcher.utter_message(response="utter_ask_car_make") 
             return []

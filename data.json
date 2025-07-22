@@ -1,0 +1,26 @@
+[
+    {
+        "user_name": "yaris",
+        "phone_number": "yaris",
+        "car_make": "Toyota",
+        "car_model": "yaris"
+    },
+    {
+        "user_name": "reema",
+        "phone_number": "01140266420",
+        "car_make": "Toyota",
+        "car_model": "yaris"
+    },
+    {
+        "user_name": "reema",
+        "phone_number": "123467765432",
+        "car_make": "Honda",
+        "car_model": "Accord"
+    },
+    {
+        "user_name": "reema",
+        "phone_number": "12345678900987653",
+        "car_make": "Toyota",
+        "car_model": "yaris"
+    }
+]

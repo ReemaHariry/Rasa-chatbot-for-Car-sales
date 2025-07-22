@@ -8,25 +8,6 @@ stories:
   - action: utter_greet
 
 
-- story: sad path 1
-  steps:
-  - intent: greet
-  - action: utter_greet
-  - intent: mood_unhappy
-  - action: utter_cheer_up
-  - action: utter_did_that_help
-  - intent: affirm
-  - action: utter_happy
-
-- story: sad path 2
-  steps:
-  - intent: greet
-  - action: utter_greet
-  - intent: mood_unhappy
-  - action: utter_cheer_up
-  - action: utter_did_that_help
-  - intent: deny
-  - action: utter_goodbye
 
 - story: bot challenge
   steps:
@@ -74,19 +55,4 @@ stories:
       - year: "2016"
   - action: action_provide_car_features
 
-- story: schedule test drive with all info
-  steps:
-  - intent: schedule_test_drive
-    entities:
-      - car_make: "Toyota"
-      - car_model: "Camry"
-      - user_name: "John Doe"
-      - phone_number: "1234567890"
-      - date: "2023-08-15"
-  - slot_was_set:
-      - car_make: "Toyota"
-      - car_model: "Camry"
-      - user_name: "John Doe"
-      - phone_number: "1234567890"
-      - date: "2023-08-15"
-  - action: action_schedule_test_drive
+

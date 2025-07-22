@@ -30,59 +30,7 @@ nlu:
     - bye bye
     - see you later
 
-- intent: affirm
-  examples: |
-    - yes
-    - y
-    - indeed
-    - of course
-    - that sounds good
-    - correct
 
-- intent: deny
-  examples: |
-    - no
-    - n
-    - never
-    - I don't think so
-    - don't like that
-    - no way
-    - not really
-
-
-- intent: mood_great
-  examples: |
-    - perfect
-    - great
-    - amazing
-    - feeling like a king
-    - wonderful
-    - I am feeling very good
-    - I am great
-    - I am amazing
-    - I am going to save the world
-    - super stoked
-    - extremely good
-    - so so perfect
-    - so good
-    - so perfect
-
-- intent: mood_unhappy
-  examples: |
-    - my day was horrible
-    - I am sad
-    - I don't feel very well
-    - I am disappointed
-    - super sad
-    - I'm so sad
-    - sad
-    - very sad
-    - unhappy
-    - not good
-    - not very good
-    - extremly sad
-    - so saad
-    - so sad
 
 - intent: bot_challenge
   examples: |
@@ -93,25 +41,10 @@ nlu:
 
 - intent: ask_price
   examples: |
-    - [Ford](car_make) [GT](car_model)
-    - [BMW](car_make) [M2 CS](car_model)
-    - [Audi](car_make) [R8](car_model)
-    - [Toyota](car_make) [Camry](car_model)
-    - [Chevrolet](car_make) [Malibu](car_model)
-    - [Honda](car_make) [Accord](car_model)
-    - what is the price of [Ford](car_make) [GT](car_model)
-    - price for [BMW](car_make) [M2 CS](car_model)
-    - how much is the [Audi](car_make) [R8](car_model)
     - [Ford](car_make) [GT](car_model) price
     - [BMW](car_make) [M2 CS](car_model) cost
     - [Audi](car_make) [R8](car_model) price
     - [Toyota](car_make) [Camry](car_model) cost
-    - [GT](car_model)
-    - [M2 CS](car_model)
-    - [R8](car_model)
-    - [Camry](car_model)
-    - [Malibu](car_model)
-    - [Accord](car_model)
     - what is the price?
     - what is the cost?
     - what is the cost of the car?
@@ -128,7 +61,7 @@ nlu:
 - intent: available_models
   examples: |
     - "Can you show me your available cars?"
-    - "Do you sell [Toyota](car_make) or [BMW](car_make)?"
+    - "Do you sell [Toyota](car_make) ?"
     - which car model is available?
     - what car models do you have?
     - what are the available car models?
@@ -181,19 +114,6 @@ nlu:
     - I want to book a test drive, my phone number is [1234567890](phone_number)
     - Can I schedule a test drive for [2023-08-15](date)?
     - Please book a test drive for [Ali](user_name) on [2023-09-01](date)
-    - My phone is [9876543210](phone_number), I want to test drive a car
-    - I want to test drive a [Toyota](car_make) [Camry](car_model) on [2023-10-10](date)
-    - Book a test drive for [Ahmed](user_name), phone [555123456](phone_number), on [2023-11-20](date)
-    - I'd like to book a test drive on [2025-08-10](date), my phone number is [01012345678](phone_number)
-    - Can I schedule a test drive for [2025-09-01](date)? Call me at [01198765432](phone_number)
-    - My number is [01234567890](phone_number), and I want to test drive on [2025-07-30](date)
-    - Schedule a test drive for [2025-10-05](date), my phone is [01011223344](phone_number)
-    - I want to try a car on [2025-11-12](date), phone [01200998877](phone_number)
-    - Book a test drive on [2025-12-01](date), contact me at [01133445566](phone_number)
-    - I'm free on [2025-09-15](date), book a test drive and call me at [01099887766](phone_number)
-    - I want to book a test drive on [2025-10-20](date), phone number is [01234512345](phone_number)
-    - i want to book car [toyota](car_make) [yaris](car_model) [2020](year)
-    - i'd like to book a test drive for a [toyota](car_make) [corolla](car_model) [2021](year)
     - can I book a test drive for a [kia](car_make) [sorento](car_model)? my name is [reema](user_name)
     - schedule a test drive for [honda](car_make) [civic](car_model), my phone is [01123456789](phone_number)
     - i want to book car [toyota](car_make) [yaris](car_model) [2020](year) , my name is [reema](user_name) , phone is [01123456789](phone_number)

@@ -12,3 +12,16 @@ rules:
   - intent: bot_challenge
   - action: utter_iamabot
 
+- rule: activate test drive form
+  steps:
+    - intent: schedule_test_drive
+    - action: test_drive_form
+    - active_loop: test_drive_form  
+
+- rule: submit test drive form
+  condition:
+    - active_loop: test_drive_form
+  steps:
+    - action: test_drive_form
+    - active_loop: null
+    - action: action_schedule_test_drive

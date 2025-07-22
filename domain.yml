@@ -3,10 +3,6 @@ version: "3.1"
 intents:
   - greet
   - goodbye
-  - affirm
-  - deny
-  - mood_great
-  - mood_unhappy
   - bot_challenge
   - ask_price
   - available_models
@@ -23,15 +19,26 @@ entities:
   - phone_number
   - date
 
+forms:
+  test_drive_form :
+    required_slots:
+      - car_make
+      - car_model
+      - user_name
+      - phone_number
+
+
 slots:
   car_make:
     type: text
+    influence_conversation: true
     mappings:
       - type: from_entity
         entity: car_make
 
   car_model:
     type: text
+    influence_conversation: true
     mappings:
       - type: from_entity
         entity: car_model
@@ -44,50 +51,47 @@ slots:
 
   user_name:
     type: text
+    influence_conversation: false
     mappings:
       - type: from_entity
         entity: user_name
       - type: from_text
+        conditions:
+          - active_loop: test_drive_form
+            requested_slot: user_name
 
   phone_number:
     type: text
+    influence_conversation: false
     mappings:
       - type: from_entity
         entity: phone_number
       - type: from_text
+        conditions:
+          - active_loop: test_drive_form
+            requested_slot: phone_number
 
   date:
     type: text
     mappings:
       - type: from_entity
-        entity: test_drive_date
-      - type: from_text
-  
+        entity: date
+
   original_intent:
     type: text
     mappings:
       - type: custom
+
 
 actions:
   - action_show_available_models 
   - action_provide_car_price 
   - action_schedule_test_drive
   - action_provide_car_features
-  - action_provide_car
 
 responses:  
   utter_greet:
   - text: "Hello! Welcome to our car dealership. I'm here to help you find the perfect car. What can I assist you with today?"
-
-  utter_cheer_up:
-  - text: "Here is something to cheer you up:"
-    image: "https://i.imgur.com/nGF1K8f.jpg"
-
-  utter_did_that_help:
-  - text: "Did that help you?"
-
-  utter_happy:
-  - text: "Great, carry on!"
 
   utter_goodbye:
   - text: "Bye"
@@ -113,8 +117,6 @@ responses:
   utter_ask_phone_number:
   - text: "What is your phone number so we can contact you?"
 
-  utter_ask_test_drive_date:
-  - text: "Which date would you like to schedule your test drive?"
 
 session_config:
   session_expiration_time: 60

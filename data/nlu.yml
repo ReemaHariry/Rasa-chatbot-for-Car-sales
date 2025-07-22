@@ -179,11 +179,19 @@ nlu:
     - My name is [John Doe](user_name) and I want to schedule a test drive
     - Book a test drive for me, my name is [Sarah](user_name)
     - I want to book a test drive, my phone number is [1234567890](phone_number)
-    - Can I schedule a test drive for [2023-08-15](test_drive_date)?
-    - Please book a test drive for [Ali](user_name) on [2023-09-01](test_drive_date)
+    - Can I schedule a test drive for [2023-08-15](date)?
+    - Please book a test drive for [Ali](user_name) on [2023-09-01](date)
     - My phone is [9876543210](phone_number), I want to test drive a car
-    - I want to test drive a [Toyota](car_make) [Camry](car_model) on [2023-10-10](test_drive_date)
-    - Book a test drive for [Ahmed](user_name), phone [555123456](phone_number), on [2023-11-20](test_drive_date)
+    - I want to test drive a [Toyota](car_make) [Camry](car_model) on [2023-10-10](date)
+    - Book a test drive for [Ahmed](user_name), phone [555123456](phone_number), on [2023-11-20](date)
+    - I'd like to book a test drive on [2025-08-10](date), my phone number is [01012345678](phone_number)
+    - Can I schedule a test drive for [2025-09-01](date)? Call me at [01198765432](phone_number)
+    - My number is [01234567890](phone_number), and I want to test drive on [2025-07-30](date)
+    - Schedule a test drive for [2025-10-05](date), my phone is [01011223344](phone_number)
+    - I want to try a car on [2025-11-12](date), phone [01200998877](phone_number)
+    - Book a test drive on [2025-12-01](date), contact me at [01133445566](phone_number)
+    - I'm free on [2025-09-15](date), book a test drive and call me at [01099887766](phone_number)
+    - I want to book a test drive on [2025-10-20](date), phone number is [01234512345](phone_number)
     - i want to book car [toyota](car_make) [yaris](car_model) [2020](year)
     - i'd like to book a test drive for a [toyota](car_make) [corolla](car_model) [2021](year)
     - can I book a test drive for a [kia](car_make) [sorento](car_model)? my name is [reema](user_name)

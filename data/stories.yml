@@ -82,11 +82,11 @@ stories:
       - car_model: "Camry"
       - user_name: "John Doe"
       - phone_number: "1234567890"
-      - test_drive_date: "2023-08-15"
+      - date: "2023-08-15"
   - slot_was_set:
       - car_make: "Toyota"
       - car_model: "Camry"
       - user_name: "John Doe"
       - phone_number: "1234567890"
-      - test_drive_date: "2023-08-15"
+      - date: "2023-08-15"
   - action: action_schedule_test_drive

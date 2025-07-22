@@ -2,6 +2,8 @@ from typing import Any, Text, Dict, List
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
 from rasa_sdk.events import SlotSet, EventType
+import os
+import json
 
 class ActionScheduleTestDrive(Action):
     def name(self) -> Text:
@@ -37,6 +39,28 @@ class ActionScheduleTestDrive(Action):
             slot = missing_slots[0]
             dispatcher.utter_message(response=f"utter_ask_{slot}")
             return [SlotSet(slot, None)]
+
+
+        data = {
+            "user_name": user_name,
+            "phone_number": phone_number,
+            "car_make": car_make,
+            "car_model": car_model,
+            "test_drive_date": test_drive_date
+        }
+
+        file_path = "test_drive_data.json"
+
+        if os.path.exists(file_path):
+            with open(file_path, "r+", encoding="utf-8") as file:
+                existing_data = json.load(file)
+                existing_data.append(data)
+                file.seek(0)
+                json.dump(existing_data, file, indent=4)
+        else:
+            with open(file_path, "w", encoding="utf-8") as file:
+                json.dump([data], file, indent=4)
+
 
        
         dispatcher.utter_message(

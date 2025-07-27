@@ -15,7 +15,6 @@ class ActionScheduleTestDrive(Action):
         tracker: Tracker,
         domain: Dict[Text, Any]) -> List[EventType]:
 
-
         car_make = tracker.get_slot("car_make")
         car_model = tracker.get_slot("car_model")
         user_name = tracker.get_slot("user_name")
@@ -40,12 +39,15 @@ class ActionScheduleTestDrive(Action):
             with open(file_path, "w", encoding="utf-8") as file:
                 json.dump([data], file, indent=4)
 
-
-       
         dispatcher.utter_message(
             text=(
-                f" Your test drive for the {car_make} {car_model} has been scheduled."
+                f"Your test drive for the {car_make} {car_model} has been scheduled."
             )
         )
         
-        return []
+        return [
+            SlotSet("car_make", None),
+            SlotSet("car_model", None),
+            SlotSet("user_name", None),
+            SlotSet("phone_number", None)
+        ]

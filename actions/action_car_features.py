@@ -16,10 +16,9 @@ class ActionCarFeatures(Action):
         year = tracker.get_slot("year")
 
         if not (make and model and year):
-            dispatcher.utter_message(text="Please provide the car make, model, and year.")
+            dispatcher.utter_message(text="I need the car make, model, and year to provide features. Please provide all three details.")
             return []
 
-        
         filtered = self.CAR_DATA[
             (self.CAR_DATA['Make'].str.lower() == str(make).lower()) &
             (self.CAR_DATA['Model'].str.lower() == str(model).lower()) &
@@ -27,19 +26,30 @@ class ActionCarFeatures(Action):
         ]
 
         if filtered.empty:
-            dispatcher.utter_message(text=f"Sorry, I couldn't find features for a {year} {make} {model}.")
-            return []
+            dispatcher.utter_message(text=f"Sorry, I couldn't find features for a {year} {make} {model} in our database. Please check with our sales team for current specifications.")
+            # Clear slots even if no features found
+            return [
+                SlotSet("car_make", None),
+                SlotSet("car_model", None),
+                SlotSet("year", None)
+            ]
 
         car = filtered.iloc[0]
         features = (
             f"Here are the features for the {year} {make} {model}:\n"
-            f"Mileage: {car['Mileage']}\n"
-            f"Body Type: {car['Body Type']}\n"
-            f"Cylinders: {car['Cylinders']}\n"
-            f"Transmission: {car['Transmission']}\n"
-            f"Fuel Type: {car['Fuel Type']}\n"
-            f"Color: {car['Color']}\n"
-            f"Description: {car['Description']}"
+            f"• Mileage: {car['Mileage']}\n"
+            f"• Body Type: {car['Body Type']}\n"
+            f"• Cylinders: {car['Cylinders']}\n"
+            f"• Transmission: {car['Transmission']}\n"
+            f"• Fuel Type: {car['Fuel Type']}\n"
+            f"• Color: {car['Color']}\n"
+            f"• Description: {car['Description']}"
         )
         dispatcher.utter_message(text=features)
-        return [] 
+        
+        # Clear slots after providing features
+        return [
+            SlotSet("car_make", None),
+            SlotSet("car_model", None),
+            SlotSet("year", None)
+        ] 

@@ -7,8 +7,6 @@ stories:
   - intent: greet
   - action: utter_greet
 
-
-
 - story: bot challenge
   steps:
   - intent: bot_challenge
@@ -23,36 +21,12 @@ stories:
         - car_make: "Honda"
     - action: action_show_available_models 
 
-
-- story: ask price with make and model provided
-  steps:
-    - intent: ask_price
-      entities:
-        - car_make: "BMW"
-        - car_model: "M2 CS"
-        - year : "2016"
-    - slot_was_set:
-        - car_make: "BMW"
-        - car_model: "M2 CS"
-        - year : "2016"
-    - action: action_provide_car_price
-
 - story: ask about dealership
   steps:
   - intent: ask_dealership
   - action: utter_dealership_info
 
-- story: ask about features with all info
-  steps:
-  - intent: ask_features
-    entities:
-      - car_make: "Toyota"
-      - car_model: "Camry"
-      - year: "2016"
-  - slot_was_set:
-      - car_make: "Toyota"
-      - car_model: "Camry"
-      - year: "2016"
-  - action: action_provide_car_features
+
+
 
 

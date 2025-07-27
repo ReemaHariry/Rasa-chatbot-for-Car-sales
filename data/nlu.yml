@@ -55,6 +55,10 @@ nlu:
     - how much does the [BMW](car_make) [X5](car_model) cost?
     - what's the price of [Honda](car_make) [Accord](car_model)?
     - how much is the [Ford](car_make) [Mustang](car_model)?
+    - i want to ask about the prices
+    - i want to know the price
+    - tell me the price
+
   
   
 
@@ -140,10 +144,6 @@ nlu:
     - what are the features of the [Toyota](car_make) [Camry](car_model)?
     - tell me about the [BMW](car_make) [X5](car_model)
     - show me the features of [Honda](car_make) [Accord](car_model)
-    - what are the specs for [Ford](car_make) [Mustang](car_model)?
-    - can you list the features for [Audi](car_make) [A4](car_model)?
-    - what are the features of the [2016](year) [Camry](car_model)?
-    - tell me about the [2018](year) [X5](car_model)
     - show me the features of [2020](year) [Accord](car_model)
     - what are the specs for [2019](year) [Mustang](car_model)?
     - can you list the features for [2017](year) [A4](car_model)?
@@ -162,31 +162,6 @@ nlu:
     - when do you open?
 
 
-
-- intent: ask_maintenance
-  examples: |
-    - do you provide maintenance?
-    - what about service?
-    - do you offer maintenance?
-    - what about car service?
-    - do you have service center?
-    - what about repairs?
-    - do you handle maintenance?
-    - what about car care?
-    - do you offer service?
-    - what about maintenance service?
-
-- intent: inform
-  examples: |
-    - [2016](year)
-    - [Toyota](car_make)
-    - [Camry](car_model)
-    - It's a [2018](year)
-    - The make is [Honda](car_make)
-    - The model is [Accord](car_model)
-    - [BMW](car_make) [X5](car_model) [2017](year)
-    - [2019](year) [Mustang](car_model)
-    - [2016](year) [Camry](car_model)
     
 synonyms:
   - synonym: Toyota Camry

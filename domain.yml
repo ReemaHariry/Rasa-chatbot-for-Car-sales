@@ -123,6 +123,7 @@ actions:
   - action_schedule_test_drive
   - action_provide_car_features
 
+
 responses:  
   utter_greet:
   - text: "Hello! Welcome to our car dealership. I'm here to help you find the perfect car. What can I assist you with today?"

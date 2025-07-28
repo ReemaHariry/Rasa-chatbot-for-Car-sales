@@ -2,7 +2,7 @@
 from typing import Any,Text ,Dict , List
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
-from rasa_sdk.events import SlotSet 
+from rasa_sdk.events import SlotSet, ActiveLoop
 import pandas as pd
 
 class ActionCarFeatures(Action):
@@ -14,10 +14,35 @@ class ActionCarFeatures(Action):
         make = tracker.get_slot("car_make")
         model = tracker.get_slot("car_model")
         year = tracker.get_slot("year")
+        prev_value = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
+        events = []
 
-        if not (make and model and year):
-            dispatcher.utter_message(text="I need the car make, model, and year to provide features. Please provide all three details.")
-            return []
+        if 'car_make' in prev_value and 'car_model' not in prev_value:
+            events.append(SlotSet("car_model", None))
+            events.append(SlotSet("year", None))
+            model = None
+            year = None
+
+        if 'car_model' in prev_value and 'year' not in prev_value:
+            events.append(SlotSet("year", None))
+            year = None
+        
+        if 'car_model' in prev_value and 'car_make' not in prev_value:
+            events.append(SlotSet("car_make", None))
+            make = None
+
+        if not make:
+            events.append(SlotSet("car_make", None))
+            events.append(ActiveLoop("features_form"))
+            return events
+        if not model:
+            events.append(SlotSet("car_model", None))
+            events.append(ActiveLoop("features_form"))
+            return events
+        if not year:
+            events.append(SlotSet("year", None))
+            events.append(ActiveLoop("features_form"))
+            return events
 
         filtered = self.CAR_DATA[
             (self.CAR_DATA['Make'].str.lower() == str(make).lower()) &
@@ -27,8 +52,7 @@ class ActionCarFeatures(Action):
 
         if filtered.empty:
             dispatcher.utter_message(text=f"Sorry, I couldn't find features for a {year} {make} {model} in our database. Please check with our sales team for current specifications.")
-            # Clear slots even if no features found
-            return []
+            return events
 
         car = filtered.iloc[0]
         features = (
@@ -42,5 +66,4 @@ class ActionCarFeatures(Action):
             f"• Description: {car['Description']}"
         )
         dispatcher.utter_message(text=features)
-        
-        return [] 
+        return events 

@@ -27,12 +27,7 @@ class ActionCarFeatures(Action):
 
         if filtered.empty:
             dispatcher.utter_message(text=f"Sorry, I couldn't find features for a {year} {make} {model} in our database. Please check with our sales team for current specifications.")
-            # Clear slots even if no features found
-            return [
-                SlotSet("car_make", None),
-                SlotSet("car_model", None),
-                SlotSet("year", None)
-            ]
+            return []
 
         car = filtered.iloc[0]
         features = (
@@ -46,10 +41,4 @@ class ActionCarFeatures(Action):
             f"• Description: {car['Description']}"
         )
         dispatcher.utter_message(text=features)
-        
-        # Clear slots after providing features
-        return [
-            SlotSet("car_make", None),
-            SlotSet("car_model", None),
-            SlotSet("year", None)
-        ] 
+        return [] 

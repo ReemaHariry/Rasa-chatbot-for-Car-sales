@@ -45,9 +45,4 @@ class ActionScheduleTestDrive(Action):
             )
         )
         
-        return [
-            SlotSet("car_make", None),
-            SlotSet("car_model", None),
-            SlotSet("user_name", None),
-            SlotSet("phone_number", None)
-        ]
+        return []

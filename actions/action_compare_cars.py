@@ -1,6 +1,7 @@
 from typing import Any, Text, Dict, List
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
+from rasa_sdk.events import SlotSet
 import pandas as pd
 
 class ActionCompareCars(Action):
@@ -20,6 +21,24 @@ class ActionCompareCars(Action):
         df["Make"] = df["Make"].astype(str).str.strip().str.lower()
         df["Model"] = df["Model"].astype(str).str.strip().str.lower()
         df["Year"] = df["Year"].astype(str).str.strip()
+
+        events = []
+
+        # Check if user changed car_make or car_model
+        latest_intent = tracker.latest_message["intent"].get("name")
+        latest_entities = tracker.latest_message.get("entities", [])
+
+        mentioned_slots = [e['entity'] for e in latest_entities]
+
+        if "car_make" in mentioned_slots or "car_model" in mentioned_slots or "year" in mentioned_slots:
+            # User changed car1
+            events += [SlotSet("car_make2", None), SlotSet("car_model2", None), SlotSet("year2", None)]
+
+        if "car_make2" in mentioned_slots or "car_model2" in mentioned_slots or "year2" in mentioned_slots:
+            # User changed car2
+            if not car_make or not car_model:
+                dispatcher.utter_message(text="Which car would you like to compare it with?")
+                return []
 
         car_make = str(car_make).strip().lower() if car_make else ""
         car_model = str(car_model).strip().lower() if car_model else ""

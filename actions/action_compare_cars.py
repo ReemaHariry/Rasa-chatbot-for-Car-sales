@@ -1,7 +1,7 @@
 from typing import Any, Text, Dict, List
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
-from rasa_sdk.events import SlotSet
+from rasa_sdk.events import SlotSet , ActiveLoop
 import pandas as pd
 
 class ActionCompareCars(Action):
@@ -22,23 +22,33 @@ class ActionCompareCars(Action):
         df["Model"] = df["Model"].astype(str).str.strip().str.lower()
         df["Year"] = df["Year"].astype(str).str.strip()
 
+        prev_value = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
         events = []
 
-        # Check if user changed car_make or car_model
-        latest_intent = tracker.latest_message["intent"].get("name")
-        latest_entities = tracker.latest_message.get("entities", [])
+        if 'car_make' in prev_value and 'car_model' not in prev_value:
+            events.append(SlotSet("car_model", None))
+            events.append(SlotSet("year", None))
+            model = None
+            year = None
 
-        mentioned_slots = [e['entity'] for e in latest_entities]
-
-        if "car_make" in mentioned_slots or "car_model" in mentioned_slots or "year" in mentioned_slots:
-            # User changed car1
-            events += [SlotSet("car_make2", None), SlotSet("car_model2", None), SlotSet("year2", None)]
-
-        if "car_make2" in mentioned_slots or "car_model2" in mentioned_slots or "year2" in mentioned_slots:
-            # User changed car2
-            if not car_make or not car_model:
-                dispatcher.utter_message(text="Which car would you like to compare it with?")
-                return []
+        if 'car_model' in prev_value and 'year' not in prev_value:
+            events.append(SlotSet("year", None))
+            events.append(SlotSet("car_make", None))
+            make = None
+            year = None
+                    
+        if not make:
+            events.append(SlotSet("car_make", None))
+            events.append(ActiveLoop("compare_cars_form"))
+            return events
+        if not model:
+            events.append(SlotSet("car_model", None))
+            events.append(ActiveLoop("compare_cars_form"))
+            return events
+        if not year:
+            events.append(SlotSet("year", None))
+            events.append(ActiveLoop("compare_cars_form"))
+            return events
 
         car_make = str(car_make).strip().lower() if car_make else ""
         car_model = str(car_model).strip().lower() if car_model else ""

@@ -183,7 +183,7 @@ nlu:
     - Show me the specs for [Toyota](car_make) [Camry](car_model) [2020](year) vs [Nissan](car_make2) [Altima](car_model2) [2020](year2)
     - Compare [Hyundai](car_make) [Sonata](car_model) [2017](year) and [Ford](car_make2) [Fusion](car_model2) [2017](year2)
     - What’s the difference between [BMW](car_make) [5 Series](car_model) [2019](year) and [Mercedes](car_make2) [E-Class](car_model2) [2019](year2)?
-    - What's the comparison between it and [BMW](car_make2)  [X6] (car_model2) [2021](year2)
+    - What's the comparison between it and [BMW](car_make2) [X6](car_model2) [2021](year2)
     - compare between it and between the [toyota] (car_make2) [camry] (car_model2) [2016] (year2) 
 
 

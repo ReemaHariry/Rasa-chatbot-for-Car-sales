@@ -12,10 +12,6 @@ rules:
   - intent: bot_challenge
   - action: utter_iamabot
 
-- rule: Provide maintenance information
-  steps:
-  - intent: ask_maintenance
-  - action: utter_maintenance_info
 
 - rule: activate price form
   steps:
@@ -35,6 +31,12 @@ rules:
     - intent: schedule_test_drive
     - action: test_drive_form
     - active_loop: test_drive_form
+
+- rule: activate car comparison form
+  steps:
+    - intent: car_comparison
+    - action: compare_cars_form
+    - active_loop: compare_cars_form
 
 
 - rule: submit test drive form
@@ -60,3 +62,11 @@ rules:
     - action: features_form
     - active_loop: null
     - action: action_provide_car_features
+
+- rule: submit car comparison form
+  condition:
+    - active_loop: compare_cars_form
+  steps:
+    - action: compare_cars_form
+    - active_loop: null
+    - action: action_compare_cars

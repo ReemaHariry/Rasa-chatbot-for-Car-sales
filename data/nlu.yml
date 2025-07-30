@@ -161,6 +161,30 @@ nlu:
     - what's your location?
     - when do you open?
 
+- intent: car_comparison
+  examples: |
+    - Compare [Toyota](car_make) [Corolla](car_model) [2020](year) and [Honda](car_make2) [Civic](car_model2) [2021](year2)
+    - Which is better: [BMW](car_make) [X5](car_model) [2019](year) or [Audi](car_make2) [Q7](car_model2) [2018](year2)?
+    - Show me the difference between [Hyundai](car_make) [Elantra](car_model) [2017](year) and [Nissan](car_make2) [Sentra](car_model2) [2017](year2)
+    - Compare [Kia](car_make) [Sportage](car_model) [2022](year) vs [Hyundai](car_make2) [Tucson](car_model2) [2022](year2)
+    - I want to compare [Ford](car_make) [Focus](car_model) [2016](year) and [Chevrolet](car_make2) [Cruze](car_model2) [2016](year2)
+    - Show me a comparison between [Mazda](car_make) [3](car_model) [2018](year) and [Toyota](car_make2) [Camry](car_model2) [2019](year2)
+    - What’s the difference between [Jeep](car_make) [Compass](car_model) [2021](year) and [Honda](car_make2) [CR-V](car_model2) [2020](year2)?
+    - Tell me how [Tesla](car_make) [Model 3](car_model) [2022](year) compares to [BMW](car_make2) [3 Series](car_model2) [2021](year2)
+    - Compare specs for [Mercedes](car_make) [C-Class](car_model) [2017](year) and [Audi](car_make2) [A4](car_model2) [2017](year2)
+    - Compare features of [Toyota](car_make) [Yaris](car_model) [2019](year) and [Nissan](car_make2) [Versa](car_model2) [2019](year2)
+    - Which one should I choose: [Subaru](car_make) [Forester](car_model) [2018](year) or [Honda](car_make2) [Pilot](car_model2) [2018](year2)?
+    - Compare prices and specs of [Hyundai](car_make) [Accent](car_model) [2020](year) and [Ford](car_make2) [Fiesta](car_model2) [2020](year2)
+    - Can you compare [Volkswagen](car_make) [Golf](car_model) [2016](year) and [Toyota](car_make2) [Corolla](car_model2) [2016](year2)?
+    - I need a comparison between [Honda](car_make) [Accord](car_model) [2021](year) and [Hyundai](car_make2) [Sonata](car_model2) [2021](year2)
+    - What are the differences between [Toyota](car_make) [Highlander](car_model) [2019](year) and [Ford](car_make2) [Explorer](car_model2) [2019](year2)?
+    - Compare [Chevrolet](car_make) [Malibu](car_model) [2018](year) and [Kia](car_make2) [Optima](car_model2) [2018](year2)
+    - Which is better: [Honda](car_make) [Civic](car_model) [2022](year) or [Mazda](car_make2) [3](car_model2) [2022](year2)?
+    - Show me the specs for [Toyota](car_make) [Camry](car_model) [2020](year) vs [Nissan](car_make2) [Altima](car_model2) [2020](year2)
+    - Compare [Hyundai](car_make) [Sonata](car_model) [2017](year) and [Ford](car_make2) [Fusion](car_model2) [2017](year2)
+    - What’s the difference between [BMW](car_make) [5 Series](car_model) [2019](year) and [Mercedes](car_make2) [E-Class](car_model2) [2019](year2)?
+
+
 
     
 synonyms:

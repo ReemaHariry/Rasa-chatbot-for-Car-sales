@@ -9,13 +9,15 @@ intents:
   - schedule_test_drive
   - ask_features
   - ask_dealership
-  - ask_maintenance
-  - inform
+  - car_comparison
 
 entities:
   - car_make
+  - car_make2
   - car_model
+  - car_model2
   - year
+  - year2
   - user_name
   - phone_number
   - date
@@ -41,6 +43,14 @@ forms:
       - car_model
       - year
 
+  compare_cars_form:
+    required_slots:
+      - car_make
+      - car_model
+      - year
+      - car_make2
+      - car_model2
+      - year2
 
 slots:
   car_make:
@@ -57,6 +67,22 @@ slots:
             requested_slot: car_make
           - active_loop: test_drive_form
             requested_slot: car_make
+          - active_loop: compare_cars_form
+            requested_slot: car_make
+
+
+  car_make2:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: car_make2
+      - type: from_text
+        conditions:
+          - active_loop: compare_cars_form
+            requested_slot: car_make2
+
+
 
   car_model:
     type: text
@@ -72,6 +98,20 @@ slots:
             requested_slot: car_model
           - active_loop: test_drive_form
             requested_slot: car_model
+          - active_loop: compare_cars_form
+            requested_slot: car_model
+
+  car_model2:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: car_model2
+      - type: from_text
+        conditions:
+          - active_loop: compare_cars_form
+            requested_slot: car_model2
+
 
   year:
     type: text
@@ -83,6 +123,20 @@ slots:
         conditions:
           - active_loop: features_form
             requested_slot: year
+          - active_loop: compare_cars_form
+            requested_slot: year
+
+
+  year2:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: year2
+      - type: from_text
+        conditions:
+          - active_loop: compare_cars_form
+            requested_slot: year2
 
   user_name:
     type: text
@@ -122,6 +176,7 @@ actions:
   - action_provide_car_price 
   - action_schedule_test_drive
   - action_provide_car_features
+  - action_compare_cars
 
 
 responses:  
@@ -142,6 +197,15 @@ responses:
 
   utter_ask_year:
   - text: "Which year of the car are you interested in?"
+
+  utter_ask_car_make2:
+    - text: "What is the make of the second car?"
+
+  utter_ask_car_model2:
+    - text: "What is the model of the second car?"
+
+  utter_ask_year2:
+    - text: "What is the year of the second car?"
 
   utter_dealership_info:
   - text: "We're located at Smart Village. We're open Sunday to Thursday 9 AM - 6 PM."

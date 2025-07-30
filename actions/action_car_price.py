@@ -13,15 +13,15 @@ class ActionProvideCarPrice(Action):
     def run(self, dispatcher, tracker, domain):
         car_make = tracker.get_slot('car_make')
         car_model = tracker.get_slot('car_model')
-        latest_entities = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
+        prev_value = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
         events = []
 
-        # If user provided a new make but not a new model, reset model
-        if 'car_make' in latest_entities and 'car_model' not in latest_entities:
+        
+        if 'car_make' in prev_value and 'car_model' not in prev_value:
             events.append(SlotSet("car_model", None))
             car_model = None
-        # If user provided a new model but not a new make, reset make
-        if 'car_model' in latest_entities and 'car_make' not in latest_entities:
+        
+        if 'car_model' in prev_value and 'car_make' not in prev_value:
             events.append(SlotSet("car_make", None))
             car_make = None
 

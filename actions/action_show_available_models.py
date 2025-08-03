@@ -1,36 +1,65 @@
 from typing import Any, Text, Dict, List
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
-import requests
-from rasa_sdk.events import SlotSet
+import pyodbc
 
 class ActionShowAvailableModels(Action):
     def name(self) -> Text:
         return "action_show_available_models"
 
-    def run(self, dispatcher: CollectingDispatcher,
+    def run(self, 
+            dispatcher: CollectingDispatcher,
             tracker: Tracker,
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
         
-        car_make = tracker.get_slot("car_make") 
-
+        car_make = tracker.get_slot("car_make")
+        
         if not car_make:
-            dispatcher.utter_message(response="utter_ask_car_make") 
+            dispatcher.utter_message(response="utter_ask_car_make")
             return []
-        url = f"https://vpic.nhtsa.dot.gov/api/vehicles/getmodelsformake/{car_make}?format=json"
+        
+        car_make = car_make.strip().title()
+        
         try:
-            response = requests.get(url)
-            if response.status_code == 200:
-                data = response.json()
-                models_data = data.get("Results", [])
-                if models_data:
-                    models = [model["Model_Name"] for model in models_data]
-                    model_list = "\n- " + "\n- ".join(models[:15])  
-                    dispatcher.utter_message(text=f"The available models for {car_make} are:\n{model_list}")
-                else:
-                    dispatcher.utter_message(text=f"No models found for {car_make}.")
+            connection = pyodbc.connect(
+                "DRIVER={SQL Anywhere 17};"
+                "ServerName=lifedb;"
+                "DATABASE=carna2;"
+                "UID=dba;"
+                "PWD=scw@ch;"
+                "LINKS=TCPIP(HOST=38.242.217.245;PORT=2638);"
+            )
+
+
+            cursor = connection.cursor()
+            
+            query = """
+                SELECT 
+                    vm.model_description_e AS model
+                FROM 
+                    DBA.vechile_make mk
+                JOIN 
+                    DBA.vechile_model vm ON mk.make_code = vm.make_code
+                WHERE 
+                    mk.make_description_e = ?
+            """
+            
+            cursor.execute(query, (car_make,))
+            results = cursor.fetchall()
+            
+            if results:
+                models = [f"- {row[0]}" for row in results]
+                model_list = "\n".join(models[:])
+                dispatcher.utter_message(text=f"The available models for {car_make} are:\n{model_list}")
             else:
-                dispatcher.utter_message(text="Couldn't fetch the car models from the API.")
-        except Exception as e:
-            dispatcher.utter_message(text="Something went wrong while fetching car models.")
-        return [] 
+                dispatcher.utter_message(text=f"No models found for {car_make}.")
+            
+            cursor.close()
+            connection.close()
+        
+        except pyodbc.Error as e:
+            error_msg = str(e).replace('\n', ' ')  
+            print(f"Database error: {error_msg}")
+            dispatcher.utter_message(text="Sorry, I'm having trouble accessing the database right now.")
+        
+        return []

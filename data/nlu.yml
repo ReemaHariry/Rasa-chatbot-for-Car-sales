@@ -1,0 +1,242 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hello there
+    - good morning
+    - good evening
+    - moin
+    - hey there
+    - let's go
+    - hey dude
+    - goodmorning
+    - goodevening
+    - good afternoon
+
+- intent: goodbye
+  examples: |
+    - cu
+    - good by
+    - cee you later
+    - good night
+    - bye
+    - goodbye
+    - have a nice day
+    - see you around
+    - bye bye
+    - see you later
+
+
+
+- intent: bot_challenge
+  examples: |
+    - are you a bot?
+    - are you a human?
+    - am I talking to a bot?
+    - am I talking to a human?
+
+- intent: ask_price
+  examples: |
+    - [Ford](car_make) [GT](car_model) price
+    - [BMW](car_make) [M2 CS](car_model) cost
+    - [Audi](car_make) [R8](car_model) price
+    - [Toyota](car_make) [Camry](car_model) cost
+    - what is the price?
+    - what is the cost?
+    - what is the cost of the car?
+    - what is the price of the car?
+    - how much is the car?
+    - What is the price of the [Toyota](car_make) [Camry](car_model)?
+    - can you tell me the price?
+    - how much does the [BMW](car_make) [X5](car_model) cost?
+    - what's the price of [Honda](car_make) [Accord](car_model)?
+    - how much is the [Ford](car_make) [Mustang](car_model)?
+    - i want to ask about the prices
+    - i want to know the price
+    - tell me the price
+
+  
+  
+
+- intent: available_models
+  examples: |
+    - "Can you show me your available cars?"
+    - "Do you sell [Toyota](car_make) ?"
+    - which car model is available?
+    - what car models do you have?
+    - what are the available car models?
+    - show me available cars
+    - what cars do you have?
+    - list your vehicles
+    - show available vehicles
+    - what cars can I choose from?
+    - display your car inventory
+    - show me what cars you have
+    - what's available in cars?
+    - tell me about available models
+    - show car options
+    - what car options do you have?
+    - Show me [Toyota](car_make) cars
+    - What models does [BMW](car_make) have?
+    - Do you have any [Honda](car_make) vehicles?
+    - List all [Ford](car_make) models
+    - Which [Audi](car_make) cars are available?
+    - Can I see your [Mercedes](car_make) cars?
+    - Do you have [Kia](car_make) in stock?
+    - What [Hyundai](car_make) models do you offer?
+    - Are there any [Chevrolet](car_make) cars?
+    - Show me available [Nissan](car_make) models
+
+- intent: schedule_test_drive
+  examples: |
+    - I want to schedule a test drive
+    - Can I book a test drive?
+    - Schedule a test drive for me
+    - I would like to test drive a car
+    - Book a test drive appointment
+    - Can you arrange a test drive?
+    - I need to schedule a test drive
+    - Set up a test drive for me
+    - I want to try out a car
+    - Can you help me with a test drive?
+    - book a test drive
+    - schedule test drive
+    - book test drive appointment
+    - arrange a test drive for me
+    - help me book a test drive
+    - I want to test drive the [Toyota](car_make) [Camry](car_model)
+    - book a test drive for [BMW](car_make) [X5](car_model)
+    - schedule test drive for [Honda](car_make) [Accord](car_model)
+    - book test drive for [Nissan](car_make) [Sunny](car_model)
+    - schedule test drive for [Kia](car_make) [Sportage](car_model)
+    - My name is [John Doe](user_name) and I want to schedule a test drive
+    - Book a test drive for me, my name is [Sarah](user_name)
+    - I want to book a test drive, my phone number is [1234567890](phone_number)
+    - Can I schedule a test drive for [2023-08-15](date)?
+    - Please book a test drive for [Ali](user_name) on [2023-09-01](date)
+    - can I book a test drive for a [kia](car_make) [sorento](car_model)? my name is [reema](user_name)
+    - schedule a test drive for [honda](car_make) [civic](car_model), my phone is [01123456789](phone_number)
+    - i want to book car [toyota](car_make) [yaris](car_model) [2020](year) , my name is [reema](user_name) , phone is [01123456789](phone_number)
+    - i want to schedule a test drive for [toyota](car_make) [yaris](car_model) [2020](year) , name is [reema](user_name) and [012345672](phone_number)
+ 
+
+- intent: ask_features
+  examples: |
+    - what features does the car have?
+    - tell me about the car features
+    - what are the specifications?
+    - what comes with the car?
+    - what are the car specs?
+    - tell me about the features
+    - what's included in the car?
+    - what are the car details?
+    - show me the features
+    - what are the specifications of the car?
+    - what are the features of the [Toyota](car_make) [Camry](car_model) [2016](year)?
+    - tell me about the [2018](year) [BMW](car_make) [X5](car_model)
+    - show me the features of [Honda](car_make) [Accord](car_model) [2020](year)
+    - what are the specs for [Ford](car_make) [Mustang](car_model) [2019](year)?
+    - can you list the features for [Audi](car_make) [A4](car_model) [2017](year)?
+    - what are the features of the [Toyota](car_make) [Camry](car_model)?
+    - tell me about the [BMW](car_make) [X5](car_model)
+    - show me the features of [Honda](car_make) [Accord](car_model)
+    - show me the features of [2020](year) [Accord](car_model)
+    - what are the specs for [2019](year) [Mustang](car_model)?
+    - can you list the features for [2017](year) [A4](car_model)?
+
+- intent: ask_dealership
+  examples: |
+    - where is your dealership?
+    - what are your business hours?
+    - when are you open?
+    - what's your address?
+    - where are you located?
+    - what time do you close?
+    - what are your hours?
+    - where can I find you?
+    - what's your location?
+    - when do you open?
+
+- intent: car_comparison
+  examples: |
+    - Compare [Toyota](car_make) [Corolla](car_model) [2020](year) and [Honda](car_make2) [Civic](car_model2) [2021](year2)
+    - Which is better: [BMW](car_make) [X5](car_model) [2019](year) or [Audi](car_make2) [Q7](car_model2) [2018](year2)?
+    - Show me the difference between [Hyundai](car_make) [Elantra](car_model) [2017](year) and [Nissan](car_make2) [Sentra](car_model2) [2017](year2)
+    - Compare [Kia](car_make) [Sportage](car_model) [2022](year) vs [Hyundai](car_make2) [Tucson](car_model2) [2022](year2)
+    - I want to compare [Ford](car_make) [Focus](car_model) [2016](year) and [Chevrolet](car_make2) [Cruze](car_model2) [2016](year2)
+    - Show me a comparison between [Mazda](car_make) [3](car_model) [2018](year) and [Toyota](car_make2) [Camry](car_model2) [2019](year2)
+    - What’s the difference between [Jeep](car_make) [Compass](car_model) [2021](year) and [Honda](car_make2) [CR-V](car_model2) [2020](year2)?
+    - Tell me how [Tesla](car_make) [Model 3](car_model) [2022](year) compares to [BMW](car_make2) [3 Series](car_model2) [2021](year2)
+    - Compare specs for [Mercedes](car_make) [C-Class](car_model) [2017](year) and [Audi](car_make2) [A4](car_model2) [2017](year2)
+    - Compare features of [Toyota](car_make) [Yaris](car_model) [2019](year) and [Nissan](car_make2) [Versa](car_model2) [2019](year2)
+    - Which one should I choose: [Subaru](car_make) [Forester](car_model) [2018](year) or [Honda](car_make2) [Pilot](car_model2) [2018](year2)?
+    - Compare prices and specs of [Hyundai](car_make) [Accent](car_model) [2020](year) and [Ford](car_make2) [Fiesta](car_model2) [2020](year2)
+    - Can you compare [Volkswagen](car_make) [Golf](car_model) [2016](year) and [Toyota](car_make2) [Corolla](car_model2) [2016](year2)?
+    - I need a comparison between [Honda](car_make) [Accord](car_model) [2021](year) and [Hyundai](car_make2) [Sonata](car_model2) [2021](year2)
+    - What are the differences between [Toyota](car_make) [Highlander](car_model) [2019](year) and [Ford](car_make2) [Explorer](car_model2) [2019](year2)?
+    - Compare [Chevrolet](car_make) [Malibu](car_model) [2018](year) and [Kia](car_make2) [Optima](car_model2) [2018](year2)
+    - Which is better: [Honda](car_make) [Civic](car_model) [2022](year) or [Mazda](car_make2) [3](car_model2) [2022](year2)?
+    - Show me the specs for [Toyota](car_make) [Camry](car_model) [2020](year) vs [Nissan](car_make2) [Altima](car_model2) [2020](year2)
+    - Compare [Hyundai](car_make) [Sonata](car_model) [2017](year) and [Ford](car_make2) [Fusion](car_model2) [2017](year2)
+    - What’s the difference between [BMW](car_make) [5 Series](car_model) [2019](year) and [Mercedes](car_make2) [E-Class](car_model2) [2019](year2)?
+    - What's the comparison between it and [BMW](car_make2)  [X6] (car_model2) [2021](year2)
+    - compare between it and between the [toyota] (car_make2) [camry] (car_model2) [2016] (year2) 
+
+
+
+    
+synonyms:
+  - synonym: Toyota Camry
+    examples: |
+      - Toyota Camry
+      - Camry
+      - Toyota
+  - synonym: BMW X5
+    examples: |
+      - BMW X5
+      - X5
+      - BMW
+  - synonym: Honda Accord
+    examples: |
+      - Honda Accord
+      - Accord
+      - Honda
+  - synonym: Ford Mustang
+    examples: |
+      - Ford Mustang
+      - Mustang
+      - Ford
+  - synonym: Audi A4
+    examples: |
+      - Audi A4
+      - A4
+      - Audi
+  - synonym: Mercedes C-Class
+    examples: |
+      - Mercedes C-Class
+      - C-Class
+      - Mercedes
+  - synonym: Nissan Sunny
+    examples: |
+      - Nissan Sunny
+      - Sunny
+      - Nissan
+  - synonym: Kia Sportage
+    examples: |
+      - Kia Sportage
+      - Sportage
+      - Kia
+  - synonym: Hyundai Elantra
+    examples: |
+      - Hyundai Elantra
+      - Elantra
+      - Hyundai
+  - synonym: Chevrolet Malibu
+    examples: |
+      - Chevrolet Malibu
+      - Malibu
+      - Chevrolet

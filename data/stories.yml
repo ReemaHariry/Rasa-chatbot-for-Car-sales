@@ -1,0 +1,32 @@
+version: "3.1"
+
+stories:
+
+- story: greeting 
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- story: bot challenge
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+- story: show car models 
+  steps:
+    - intent: available_models
+      entities:
+        - car_make: "Honda"
+    - slot_was_set:
+        - car_make: "Honda"
+    - action: action_show_available_models 
+
+- story: ask about dealership
+  steps:
+  - intent: ask_dealership
+  - action: utter_dealership_info
+
+
+
+
+

@@ -1,0 +1,72 @@
+version: "3.1"
+
+rules:
+
+- rule: Say goodbye anytime the user says goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: Say 'I am a bot' anytime the user challenges
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+
+- rule: activate price form
+  steps:
+    - intent: ask_price
+    - action: price_form
+    - active_loop: price_form
+
+
+- rule: activate features form
+  steps:
+    - intent: ask_features
+    - action: features_form
+    - active_loop: features_form
+
+- rule: activate test drive form
+  steps:
+    - intent: schedule_test_drive
+    - action: test_drive_form
+    - active_loop: test_drive_form
+
+- rule: activate car comparison form
+  steps:
+    - intent: car_comparison
+    - action: compare_cars_form
+    - active_loop: compare_cars_form
+
+
+- rule: submit test drive form
+  condition:
+    - active_loop: test_drive_form
+  steps:
+    - action: test_drive_form
+    - active_loop: null
+    - action: action_schedule_test_drive
+
+- rule: submit price form
+  condition:
+    - active_loop: price_form
+  steps:
+    - action: price_form
+    - active_loop: null
+    - action: action_provide_car_price
+
+- rule: submit features form
+  condition:
+    - active_loop: features_form
+  steps:
+    - action: features_form
+    - active_loop: null
+    - action: action_provide_car_features
+
+- rule: submit car comparison form
+  condition:
+    - active_loop: compare_cars_form
+  steps:
+    - action: compare_cars_form
+    - active_loop: null
+    - action: action_compare_cars

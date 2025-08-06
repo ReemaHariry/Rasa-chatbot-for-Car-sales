@@ -41,10 +41,16 @@ nlu:
 
 - intent: ask_price
   examples: |
-    - [Ford](car_make) [GT](car_model) price
-    - [BMW](car_make) [M2 CS](car_model) cost
-    - [Audi](car_make) [R8](car_model) price
-    - [Toyota](car_make) [Camry](car_model) cost
+    - what is the price of [Perodua](car_make) [BEZZA](car_model)?
+    - how much does [Toyota](car_make) [Fortuner](car_model) cost?
+    - what's the price of [Kia](car_make) [Sportage](car_model)?
+    - I want to know the cost of [BMW](car_make) [M4](car_model)
+    - price for [Honda](car_make) [Civic](car_model)
+    - show me the price of [Hyunday](car_make) [Elentra](car_model)
+    - what is the price of [Kia](car_make) [Rio](car_model)?
+    - how much for [BMW](car_make) [740LI](car_model)?
+    - what's the cost of [Toyota](car_make) [Yares](car_model)?
+    - tell me how much is [Perodua](car_make) [ATIVA](car_model)
     - what is the price?
     - what is the cost?
     - what is the cost of the car?
@@ -52,9 +58,6 @@ nlu:
     - how much is the car?
     - What is the price of the [Toyota](car_make) [Camry](car_model)?
     - can you tell me the price?
-    - how much does the [BMW](car_make) [X5](car_model) cost?
-    - what's the price of [Honda](car_make) [Accord](car_model)?
-    - how much is the [Ford](car_make) [Mustang](car_model)?
     - i want to ask about the prices
     - i want to know the price
     - tell me the price
@@ -240,3 +243,39 @@ synonyms:
       - Chevrolet Malibu
       - Malibu
       - Chevrolet
+
+  - lookup: car_make
+    examples: |
+      - Perodua
+      - Toyota
+      - Kia
+      - BMW
+      - Honda
+      - Hyunday
+      - Nissan
+      - Jetour
+      - Opel
+      - Mercedes
+      - MG
+      - Chevrolet
+
+  - lookup: car_model
+    examples: |
+      - BEZZA
+      - MYVI
+      - ATIVA
+      - ALZA
+      - AXIA
+      - ARUZ
+      - landCruzer
+      - Corrola
+      - Camrry
+      - Fortuner
+      - Yares
+      - CHR
+      - Supra
+      - Grand Cerato
+      - Carenz
+      - Optima
+      - Sportage
+      - Sorento

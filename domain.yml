@@ -16,8 +16,6 @@ entities:
   - car_make2
   - car_model
   - car_model2
-  - year
-  - year2
   - user_name
   - phone_number
   - date
@@ -41,16 +39,13 @@ forms:
     required_slots:
       - car_make
       - car_model
-      - year
 
   compare_cars_form:
     required_slots:
       - car_make
       - car_model
-      - year
       - car_make2
       - car_model2
-      - year2
 
 slots:
   car_make:
@@ -113,30 +108,6 @@ slots:
             requested_slot: car_model2
 
 
-  year:
-    type: text
-    influence_conversation: true
-    mappings:
-      - type: from_entity
-        entity: year
-      - type: from_text
-        conditions:
-          - active_loop: features_form
-            requested_slot: year
-          - active_loop: compare_cars_form
-            requested_slot: year
-
-
-  year2:
-    type: text
-    influence_conversation: true
-    mappings:
-      - type: from_entity
-        entity: year2
-      - type: from_text
-        conditions:
-          - active_loop: compare_cars_form
-            requested_slot: year2
 
   user_name:
     type: text
@@ -195,8 +166,6 @@ responses:
   utter_ask_car_model:
   - text: "Which car model are you interested in?"
 
-  utter_ask_year:
-  - text: "Which year of the car are you interested in?"
 
   utter_ask_car_make2:
     - text: "What is the make of the second car?"
@@ -204,8 +173,6 @@ responses:
   utter_ask_car_model2:
     - text: "What is the model of the second car?"
 
-  utter_ask_year2:
-    - text: "What is the year of the second car?"
 
   utter_dealership_info:
   - text: "We're located at Smart Village. We're open Sunday to Thursday 9 AM - 6 PM."

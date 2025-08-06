@@ -3,67 +3,109 @@ from typing import Any,Text ,Dict , List
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
 from rasa_sdk.events import SlotSet, ActiveLoop
-import pandas as pd
+import pyodbc
 
 class ActionCarFeatures(Action):
     def name(self) -> str:
         return "action_provide_car_features"
-    CAR_DATA= pd.read_csv("actions/uae_used_cars_10k.csv") 
 
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-        make = tracker.get_slot("car_make")
-        model = tracker.get_slot("car_model")
-        year = tracker.get_slot("year")
-        prev_value = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
         events = []
 
-        if 'car_make' in prev_value and 'car_model' not in prev_value:
-            events.append(SlotSet("car_model", None))
-            events.append(SlotSet("year", None))
-            model = None
-            year = None
+        entities = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
 
-        if 'car_model' in prev_value and 'year' not in prev_value:
-            events.append(SlotSet("year", None))
-            year = None
+        car_make = entities.get("car_make") or tracker.get_slot('car_make')
+        car_model = entities.get("car_model") or tracker.get_slot('car_model')
+
+        if 'car_make' in entities:
+            events.append(SlotSet("car_make", car_make))
+        if 'car_model' in entities:
+            events.append(SlotSet("car_model", car_model))
+
+
+        if 'car_make' in entities and 'car_model' not in entities:
+            car_model = None
+            events.append(SlotSet("car_model", None))
+        elif 'car_model' in entities and 'car_make' not in entities:
+            car_make = None
+            events.append(SlotSet("car_make", None))
+
+
+        if not car_make:
+            events.append(ActiveLoop("features_form"))
+            return events
+        if not car_model:
+            events.append(ActiveLoop("features_form"))
+            return events
+
         
-        if 'car_model' in prev_value and 'car_make' not in prev_value:
-            events.append(SlotSet("car_make", None))
-            make = None
+        try:
+            connection=pyodbc.connect(
+                "DRIVER={SQL Anywhere 17};"
+                "ServerName=lifedb;"
+                "DATABASE=carna2;"
+                "UID=dba;"
+                "PWD=scw@ch;"
+                "LINKS=TCPIP(HOST=38.242.217.245;PORT=2638);"
+            )
 
-        if not make:
-            events.append(SlotSet("car_make", None))
-            events.append(ActiveLoop("features_form"))
-            return events
-        if not model:
-            events.append(SlotSet("car_model", None))
-            events.append(ActiveLoop("features_form"))
-            return events
-        if not year:
-            events.append(SlotSet("year", None))
-            events.append(ActiveLoop("features_form"))
-            return events
+            cursor=connection.cursor()
 
-        filtered = self.CAR_DATA[
-            (self.CAR_DATA['Make'].str.lower() == str(make).lower()) &
-            (self.CAR_DATA['Model'].str.lower() == str(model).lower()) &
-            (self.CAR_DATA['Year'].astype(str) == str(year))
-        ]
+            query='''
+                SELECT 
+                    s.engine_capacity,
+                    s.no_cylinders,
+                    s.no_valves,
+                    s.horse_power,
+                    s.injection_type,
+                    s.fuel_type,
+                    s.gearbox_type,
+                    s.maximum_speed,
+                    s.acceleration,
+                    s.lenght_width_hight,
+                    s.power_steering,
+                    s.air_conditioning
+                FROM
+                    DBA.vechile_make mk
+                JOIN
+                    DBA.vechile_model vm ON mk.make_code = vm.make_code
+                JOIN
+                    DBA.ws_Eqpt_Category cat ON vm.model_code = cat.vehicle_model
+                JOIN 
+                    DBA.car_category_specs s ON cat.category_id = s.category_id
+                WHERE
+                    mk.make_code = ? 
+                    AND vm.model_code = ?
+            '''
 
-        if filtered.empty:
-            dispatcher.utter_message(text=f"Sorry, I couldn't find features for a {year} {make} {model} in our database. Please check with our sales team for current specifications.")
-            return events
+            cursor.execute(query,(car_make,car_model))
+            results=cursor.fetchall()
 
-        car = filtered.iloc[0]
-        features = (
-            f"Here are the features for the {year} {make} {model}:\n"
-            f"• Mileage: {car['Mileage']}\n"
-            f"• Body Type: {car['Body Type']}\n"
-            f"• Cylinders: {car['Cylinders']}\n"
-            f"• Transmission: {car['Transmission']}\n"
-            f"• Fuel Type: {car['Fuel Type']}\n"
-            f"• Color: {car['Color']}\n"
-            f"• Description: {car['Description']}"
-        )
-        dispatcher.utter_message(text=features)
-        return events 
+            if results:
+                for row in results:
+                    message = (
+                        f"Here are the features for the selected car:\n"
+                        f"- Engine Capacity: {row.engine_capacity}\n"
+                        f"- Cylinders: {row.no_cylinders}\n"
+                        f"- Valves: {row.no_valves}\n"
+                        f"- Horse Power: {row.horse_power}\n"
+                        f"- Injection Type: {row.injection_type}\n"
+                        f"- Fuel Type: {row.fuel_type}\n"
+                        f"- Gearbox Type: {row.gearbox_type}\n"
+                        f"- Max Speed: {row.maximum_speed}\n"
+                        f"- Acceleration: {row.acceleration}\n"
+                        f"- Dimensions: {row.lenght_width_hight}\n"
+                        f"- Power Steering: {row.power_steering}\n"
+                        f"- Air Conditioning: {row.air_conditioning}"
+                    )
+                    dispatcher.utter_message(text=message)
+            else:
+                dispatcher.utter_message(text=f"Sorry, I couldn't find any features for {car_make} {car_model}. Please make sure the make and model are correct.")
+
+            connection.close()
+
+        except pyodbc.Error as e:
+            error_details = str(e).replace('\n', ' ')
+            print(f"Database Error: {error_details}")
+            dispatcher.utter_message(text=f"Sorry, I'm having trouble accessing the database right now. Error: {error_details}")
+        return events

@@ -101,12 +101,13 @@ class ActionCompareCars(Action):
                 JOIN
                     DBA.vechile_model vm ON mk.make_code = vm.make_code
                 JOIN 
-                    DBA.ws_Eqpt_Category cat ON vm.model_code = cat.vehicle_model
+                    DBA.vehicle v ON vm.model_code = v.vehicle_model
                 JOIN 
-                    DBA.car_category_specs s ON cat.category_id = s.category_id
+                    DBA.car_category_specs s ON v.category_id = s.category_id
                 JOIN 
                     DBA.vehicle_pricing p ON vm.model_code = p.vehicle_model
-                WHERE mk.make_code = ? AND vm.model_code = ?
+
+                WHERE mk.make_code = ? AND vm.model_code = ? AND v.category_id
             '''
 
             

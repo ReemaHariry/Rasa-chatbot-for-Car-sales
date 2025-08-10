@@ -19,6 +19,7 @@ entities:
   - user_name
   - phone_number
   - date
+  - car_category
 
 forms:
   test_drive_form:
@@ -33,6 +34,7 @@ forms:
     required_slots:
       - car_make
       - car_model
+      - car_category
 
 
   features_form:
@@ -131,6 +133,17 @@ slots:
           - active_loop: test_drive_form
             requested_slot: phone_number
 
+  car_category:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: car_category
+      - type: from_text
+        conditions:
+        - active_loop: price_form
+        requested_slot: car_category
+
   date:
     type: text
     mappings:
@@ -183,8 +196,8 @@ responses:
   utter_ask_phone_number:
   - text: "What is your phone number so we can contact you?"
 
-  utter_maintenance_info:
-  - text: "Yes, we provide comprehensive maintenance and service for all our vehicles. Our service center is equipped with certified technicians and genuine parts. Would you like to schedule a service appointment?"
+  utter_ask_car_category:
+  - text: "What is the Category of car are you looking for?"
 
 session_config:
   session_expiration_time: 60

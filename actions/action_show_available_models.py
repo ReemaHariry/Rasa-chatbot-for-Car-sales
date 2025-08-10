@@ -18,7 +18,7 @@ class ActionShowAvailableModels(Action):
             dispatcher.utter_message(response="utter_ask_car_make")
             return []
         
-        car_make = car_make.strip().title()
+        car_make = car_make.strip()
         
         try:
             connection = pyodbc.connect(
@@ -34,21 +34,26 @@ class ActionShowAvailableModels(Action):
             cursor = connection.cursor()
             
             query = """
-                SELECT 
-                    vm.model_description_e AS model
+                SELECT DISTINCT
+                    vm.model_description_e AS model,
+                    cat.CategoryType AS category
                 FROM 
                     DBA.vechile_make mk
                 JOIN 
                     DBA.vechile_model vm ON mk.make_code = vm.make_code
+                JOIN
+                    DBA.vehicle v ON vm.model_code = v.vehicle_model
+                JOIN
+                    DBA.ws_Eqpt_Category cat ON v.category_id = cat.category_id
                 WHERE 
-                    mk.make_description_e = ?
+                    LOWER(mk.make_description_e) = LOWER(?)
             """
             
-            cursor.execute(query, (car_make,))
+            cursor.execute(query, (car_make ,))
             results = cursor.fetchall()
-            
-            if results:
-                models = [f"- {row[0]}" for row in results]
+
+            if results and len(results) > 0:
+                models = [f"- {row[0]} ({row[1]})" for row in results]
                 model_list = "\n".join(models[:])
                 dispatcher.utter_message(text=f"The available models for {car_make} are:\n{model_list}")
             else:

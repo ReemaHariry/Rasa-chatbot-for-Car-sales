@@ -20,18 +20,27 @@ class ActionProvideCarPrice(Action):
 
         car_make = entities.get('car_make') or tracker.get_slot('car_make')
         car_model = entities.get('car_model') or tracker.get_slot('car_model')
+        car_category = entities.get('car_category') or tracker.get_slot('car_category')
 
         if 'car_make' in entities:
             events.append(SlotSet("car_make", car_make))
         if 'car_model' in entities:
             events.append(SlotSet("car_model", car_model))
+        if 'car_category' in entities:
+            events.append(SlotSet("car_category", car_category))
 
-        if 'car_make' in entities and 'car_model' not in entities:
-            car_model = None
+
+        if 'car_make' in entities and 'car_model' not in entities and 'car_category' not in entities:
+            car_model=None
+            car_category=None
             events.append(SlotSet("car_model", None))
-        elif 'car_model' in entities and 'car_make' not in entities:
-            car_make = None
+            events.append(SlotSet("car_category", None))
+
+        elif 'car_model' in entities and 'car_make' not in entities and 'car_category' not in entities:
+            car_make=None
+            car_category=None
             events.append(SlotSet("car_make", None))
+            events.append(SlotSet("car_category", None))
 
         if not car_make:
             events.append(ActiveLoop("price_form"))
@@ -39,6 +48,7 @@ class ActionProvideCarPrice(Action):
         if not car_model:
             events.append(ActiveLoop("price_form"))
             return events
+
 
         try:
             connection = pyodbc.connect(
@@ -50,23 +60,47 @@ class ActionProvideCarPrice(Action):
                 "LINKS=TCPIP(HOST=38.242.217.245;PORT=2638);"
             )
             cursor = connection.cursor()
+            if car_category:
+                query = """
+                    SELECT 
+                        p.selling_price AS price,
+                        p.currency_id AS currency
+                    FROM 
+                        DBA.vechile_make mk
+                    JOIN 
+                        DBA.vechile_model vm ON mk.make_code = vm.make_code
+                    JOIN 
+                        DBA.vehicle v ON vm.model_code = v.vehicle_model
+                    JOIN
+                        DBA.vehicle_pricing p ON v.category_id = p.category_id
+                    JOIN
+                        DBA.ws_Eqpt_Category cat ON v.category_id = cat.category_id
+                    WHERE 
+                        LOWER(mk.make_description_e) = LOWER(?)
+                        AND LOWER(vm.model_description_e) = LOWER(?)
+                        AND LOWER(cat.CategoryType) = LOWER(?)
+                """
 
-            query = """
-                SELECT 
-                    p.selling_price AS price,
-                    p.currency_id AS currency
-                FROM 
-                    DBA.vechile_make mk
-                JOIN 
-                    DBA.vechile_model vm ON mk.make_code = vm.make_code
-                JOIN 
-                    DBA.vehicle_pricing p ON vm.model_code = p.vehicle_model
-                WHERE 
-                    mk.make_description_e = ?
-                    AND vm.model_description_e = ?
-            """
+                cursor.execute(query, (car_make, car_model , car_category))
 
-            cursor.execute(query, (car_make, car_model))
+            else:
+                query = """
+                    SELECT 
+                        p.selling_price AS price,
+                        p.currency_id AS currency
+                    FROM 
+                        DBA.vechile_make mk
+                    JOIN 
+                        DBA.vechile_model vm ON mk.make_code = vm.make_code
+                    JOIN 
+                        DBA.vehicle v ON vm.model_code = v.vehicle_model
+                    JOIN
+                        DBA.vehicle_pricing p ON v.category_id = p.category_id
+                    WHERE 
+                        LOWER(mk.make_description_e) = LOWER(?)
+                        AND LOWER(vm.model_description_e) = LOWER(?)
+                """
+                cursor.execute(query, (car_make, car_model))
             result = cursor.fetchall()
 
             if result:
@@ -77,7 +111,7 @@ class ActionProvideCarPrice(Action):
                 )
             else:
                 dispatcher.utter_message(
-                    text=f"Sorry, I couldn't find pricing information for {car_make} {car_model}."
+                    text=f"Sorry, I couldn't find pricing information for {car_make} {car_model} {car_category  }."
                 )
 
             cursor.close()

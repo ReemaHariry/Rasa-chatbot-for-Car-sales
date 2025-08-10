@@ -41,15 +41,17 @@ nlu:
 
 - intent: ask_price
   examples: |
-    - what is the price of [Perodua](car_make) [BEZZA](car_model)?
-    - how much does [Toyota](car_make) [Fortuner](car_model) cost?
-    - what's the price of [Kia](car_make) [Sportage](car_model)?
-    - I want to know the cost of [BMW](car_make) [M4](car_model)
-    - price for [Honda](car_make) [Civic](car_model)
-    - show me the price of [Hyunday](car_make) [Elentra](car_model)
-    - what is the price of [Kia](car_make) [Rio](car_model)?
-    - how much for [BMW](car_make) [740LI](car_model)?
-    - what's the cost of [Toyota](car_make) [Yares](car_model)?
+    - what is the price of [Perodua](car_make) [BEZZA](car_model) [SUV](car_category)?
+    - how much does [Toyota](car_make) [Fortuner](car_model) [4x4](car_category) cost?
+    - what's the price of [Kia](car_make) [Sportage](car_model) [crossover](car_category)?
+    - I want to know the cost of [BMW](car_make) [M4](car_model) [coupe](car_category)
+    - price for [Honda](car_make) [Civic](car_model) [sedan](car_category)
+    - show me the price of [Hyunday](car_make) [Elentra](car_model) [sedan](car_category)
+    - what is the price of [Kia](car_make) [Rio](car_model) [hatchback](car_category)?
+    - how much for [BMW](car_make) [740LI](car_model) [luxury](car_category)?
+    - what's the cost of [Toyota](car_make) [Yares](car_model) [compact](car_category)?
+    - tell me how much is [Perodua](car_make) [ATIVA](car_model) [SUV](car_category)
+    - what is the price of the [Toyota](car_make) [Camry](car_model) [sedan](car_category)??
     - tell me how much is [Perodua](car_make) [ATIVA](car_model)
     - what is the price?
     - what is the cost?
@@ -191,61 +193,8 @@ nlu:
 
 
 
-    
-synonyms:
-  - synonym: Toyota Camry
-    examples: |
-      - Toyota Camry
-      - Camry
-      - Toyota
-  - synonym: BMW X5
-    examples: |
-      - BMW X5
-      - X5
-      - BMW
-  - synonym: Honda Accord
-    examples: |
-      - Honda Accord
-      - Accord
-      - Honda
-  - synonym: Ford Mustang
-    examples: |
-      - Ford Mustang
-      - Mustang
-      - Ford
-  - synonym: Audi A4
-    examples: |
-      - Audi A4
-      - A4
-      - Audi
-  - synonym: Mercedes C-Class
-    examples: |
-      - Mercedes C-Class
-      - C-Class
-      - Mercedes
-  - synonym: Nissan Sunny
-    examples: |
-      - Nissan Sunny
-      - Sunny
-      - Nissan
-  - synonym: Kia Sportage
-    examples: |
-      - Kia Sportage
-      - Sportage
-      - Kia
-  - synonym: Hyundai Elantra
-    examples: |
-      - Hyundai Elantra
-      - Elantra
-      - Hyundai
-  - synonym: Chevrolet Malibu
-    examples: |
-      - Chevrolet Malibu
-      - Malibu
-      - Chevrolet
-
-  - lookup: car_make
-    examples: |
+- lookup: car_make
+    examples:|
       - Perodua
       - Toyota
       - Kia
@@ -259,8 +208,8 @@ synonyms:
       - MG
       - Chevrolet
 
-  - lookup: car_model
-    examples: |
+- lookup: car_model
+    examples:|
       - BEZZA
       - MYVI
       - ATIVA
@@ -279,3 +228,13 @@ synonyms:
       - Optima
       - Sportage
       - Sorento
+
+- lookup: car_category
+  examples: |
+    - sedan
+    - SUV
+    - crossover
+    - 12
+    - ibiza
+    - Arona
+    - leon

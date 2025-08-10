@@ -9,14 +9,15 @@ This chatbot is designed to assist users with car sales inquiries, including:
 - Showing available car models  
 - Providing car prices and features  
 - Scheduling test drives  
-- Answering dealership-related questions  
+- Answering dealership-related questions 
+- Providing comparison of different car models
 
 ---
 
 ## 2. Features
 
-- Users can interact in natural language to find cars by make, model, and year—just like talking to a human sales agent.
-- Instantly provides the price of a specific car (make, model).
+- Users can interact in natural language to find cars by make, model, and category—just like talking to a human sales agent.
+- Instantly provides the price of a specific car (make, model , category).
 - Collects user details (name, phone, preferred date) and books a test drive for any car in the inventory.
 - Gives detailed specifications and features for any car, such as mileage, body type, transmission, fuel type, color, and more.
 - Remembers user-provided information and asks only for missing details, making conversations smooth and efficient.
@@ -34,6 +35,7 @@ This chatbot is designed to assist users with car sales inquiries, including:
 | `ask_features`       | User asks about car specifications/features           |
 | `ask_dealership`     | User wants details about dealership location/timing   |
 | `inform`             | User provides information (make/model/year or personal info) |
+| `car_comparison`     | User wants to compare different car models            |
 
 ---
 
@@ -46,6 +48,9 @@ This chatbot is designed to assist users with car sales inquiries, including:
 | `action_car_price`          | Fetches and returns car price info                  |
 | `action_schedule_test_drive`| Schedules test drive using user info                |
 | `action_car_features`       | Gives detailed car features/specs                   |
+| `action_compare_cars`       | Compares features of different car models            |
+
+
 
 ---
 
@@ -53,7 +58,7 @@ This chatbot is designed to assist users with car sales inquiries, including:
 
 - `car_make` – Brand name (e.g., Toyota, Honda)  
 - `car_model` – Specific model (e.g., Yaris, Accord)  
-- `year` – Manufacturing year (e.g., 2019, 2020)  
+- `category` - Car category (e.g., sedan, SUV)
 - `user_name` – Customer’s name  
 - `phone_number` – Customer’s contact number  
 - `test_drive_date` – Preferred test drive appointment date  
@@ -75,6 +80,10 @@ Used to provide the price of a specific car
 ### `features_form`  
 Used to give detailed specifications of a car  
 **Slots:** `car_make`, `car_model`, `year`
+
+### `compare_cars_form`
+Used to compare features of different car models
+**Slots:** `car_make`, `car_model`, `category`, `car_make2`, `car_model2`, `category2`
 
 ---
 
@@ -105,6 +114,11 @@ Used to give detailed specifications of a car
 ### Ask for Features
 **User:** What are the features of Honda Accord 2019?  
 **Bot:** It includes: automatic transmission, 30 MPG mileage, 5-seater, etc.
+
+### Compare Cars
+**User:**  Compare Honda Accord 2019 and Toyota Camry 2020. What are the differences
+**Bot:** Honda Accord 2019 and Toyota Camry 2020 have the following differences:
+- Honda Accord 2019 has a 2.4L engine while Toyota Camry 202,etc.
 
 ---
 

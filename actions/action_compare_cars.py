@@ -11,12 +11,18 @@ class ActionCompareCars(Action):
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
         events = []
 
+        car_make = tracker.get_slot("car_make")
+        car_model = tracker.get_slot("car_model")
+        car_make2 = tracker.get_slot("car_make2")
+        car_model2 = tracker.get_slot("car_model2")
+
         entities = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
 
-        car_make = (entities.get("car_make") or tracker.get_slot("car_make")).strip().lower()
-        car_model =( entities.get("car_model") or tracker.get_slot("car_model")).strip().lower()
-        car_make2 = (entities.get("car_make2") or tracker.get_slot("car_make2")).strip().lower()
-        car_model2 = (entities.get("car_model2") or tracker.get_slot("car_model2")).strip().lower()
+
+        car_make = (entities.get("car_make") or tracker.get_slot("car_make")).lower()
+        car_model =( entities.get("car_model") or tracker.get_slot("car_model")).lower()
+        car_make2 = (entities.get("car_make2") or tracker.get_slot("car_make2")).lower()
+        car_model2 = (entities.get("car_model2") or tracker.get_slot("car_model2")).lower()
         
 
         if 'car_make' in entities and 'car_model' not in entities:
@@ -107,7 +113,7 @@ class ActionCompareCars(Action):
                 JOIN 
                     DBA.vehicle_pricing p ON vm.model_code = p.vehicle_model
 
-                WHERE mk.make_code = ? AND vm.model_code = ? AND v.category_id
+                WHERE mk.make_code = ? AND vm.model_code = ?
             '''
 
             

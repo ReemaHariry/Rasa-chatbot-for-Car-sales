@@ -78,14 +78,7 @@ nlu:
     - what cars do you have?
     - list your vehicles
     - show available vehicles
-    - what cars can I choose from?
-    - display your car inventory
-    - show me what cars you have
-    - what's available in cars?
-    - tell me about available models
-    - show car options
-    - what car options do you have?
-    - Show me [Toyota](car_make) cars
+    - Show me [Opel](car_make) cars
     - What models does [BMW](car_make) have?
     - Do you have any [Honda](car_make) vehicles?
     - List all [Ford](car_make) models
@@ -95,6 +88,7 @@ nlu:
     - What [Hyundai](car_make) models do you offer?
     - Are there any [Chevrolet](car_make) cars?
     - Show me available [Nissan](car_make) models
+    - what are [chery] (car_make) models
 
 - intent: schedule_test_drive
   examples: |

@@ -13,7 +13,7 @@ class ActionShowAvailableModels(Action):
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
         
         car_make = tracker.get_slot("car_make")
-        
+
         if not car_make:
             dispatcher.utter_message(response="utter_ask_car_make")
             return []
@@ -36,7 +36,7 @@ class ActionShowAvailableModels(Action):
             query = """
                 SELECT DISTINCT
                     vm.model_description_e AS model,
-                    cat.CategoryType AS category
+                    cat.descr_a AS category
                 FROM 
                     DBA.vechile_make mk
                 JOIN 

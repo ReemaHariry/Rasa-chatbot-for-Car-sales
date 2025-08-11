@@ -41,9 +41,9 @@ class ActionShowAvailableModels(Action):
                     DBA.vechile_make mk
                 JOIN 
                     DBA.vechile_model vm ON mk.make_code = vm.make_code
-                JOIN
+                Left JOIN
                     DBA.vehicle v ON vm.model_code = v.vehicle_model
-                JOIN
+                Left JOIN
                     DBA.ws_Eqpt_Category cat ON v.category_id = cat.category_id
                 WHERE 
                     LOWER(mk.make_description_e) = LOWER(?)
@@ -52,13 +52,21 @@ class ActionShowAvailableModels(Action):
             cursor.execute(query, (car_make ,))
             results = cursor.fetchall()
 
-            if results and len(results) > 0:
-                models = [f"- {row[0]} ({row[1]})" for row in results]
-                model_list = "\n".join(models[:])
+            if results:
+                models = []
+                for row in results:
+                    model_name = row[0]
+                    category = row[1]
+                    if category:  
+                        models.append(f"- {model_name} ({category})")
+                    else:
+                        models.append(f"- {model_name}")
+                
+                model_list = "\n".join(models)
                 dispatcher.utter_message(text=f"The available models for {car_make} are:\n{model_list}")
             else:
                 dispatcher.utter_message(text=f"No models found for {car_make}.")
-            
+
             cursor.close()
             connection.close()
         

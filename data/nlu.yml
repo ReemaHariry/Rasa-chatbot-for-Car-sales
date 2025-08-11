@@ -192,42 +192,41 @@ nlu:
     - compare between it and between the [toyota] (car_make2) [camry] (car_model2) [2016] (year2) 
 
 
-
 - lookup: car_make
-    examples:|
-      - Perodua
-      - Toyota
-      - Kia
-      - BMW
-      - Honda
-      - Hyunday
-      - Nissan
-      - Jetour
-      - Opel
-      - Mercedes
-      - MG
-      - Chevrolet
+  examples: |
+    - Perodua
+    - Toyota
+    - Kia
+    - BMW
+    - Honda
+    - Hyunday
+    - Nissan
+    - Jetour
+    - Opel
+    - Mercedes
+    - MG
+    - Chevrolet
 
 - lookup: car_model
-    examples:|
-      - BEZZA
-      - MYVI
-      - ATIVA
-      - ALZA
-      - AXIA
-      - ARUZ
-      - landCruzer
-      - Corrola
-      - Camrry
-      - Fortuner
-      - Yares
-      - CHR
-      - Supra
-      - Grand Cerato
-      - Carenz
-      - Optima
-      - Sportage
-      - Sorento
+  examples: |
+    - BEZZA
+    - MYVI
+    - ATIVA
+    - ALZA
+    - AXIA
+    - ARUZ
+    - landCruzer
+    - Corrola
+    - Camrry
+    - Fortuner
+    - Yares
+    - CHR
+    - Supra
+    - Grand Cerato
+    - Carenz
+    - Optima
+    - Sportage
+    - Sorento
 
 - lookup: car_category
   examples: |

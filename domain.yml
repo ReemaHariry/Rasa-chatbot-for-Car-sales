@@ -141,8 +141,9 @@ slots:
         entity: car_category
       - type: from_text
         conditions:
-        - active_loop: price_form
-        requested_slot: car_category
+          - active_loop: price_form
+            requested_slot: car_category
+
 
   date:
     type: text

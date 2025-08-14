@@ -135,6 +135,11 @@ nlu:
     - what are the car details?
     - show me the features
     - what are the specifications of the car?
+    - [toyata](car_make) [camery](car_model) features
+    - [ford](car_make) [focus](car_model) specifications
+    - features of [toyota](car_make) [camry](car_model)
+    - spec for [bmw](car_make) [x5](car_model)  
+    - what does [honda](car_make) [civic](car_model) offer
     - what are the features of the [Toyota](car_make) [Camry](car_model) [2016](year)?
     - tell me about the [2018](year) [BMW](car_make) [X5](car_model)
     - show me the features of [Honda](car_make) [Accord](car_model) [2020](year)
@@ -231,3 +236,11 @@ nlu:
     - ibiza
     - Arona
     - leon
+    - coupe
+    - compact
+    - luxury
+    - 4x4
+    - convertible
+    - wagon
+    - pickup
+    - minivan

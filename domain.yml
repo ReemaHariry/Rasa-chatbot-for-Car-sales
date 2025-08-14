@@ -20,6 +20,7 @@ entities:
   - phone_number
   - date
   - car_category
+  - car_category2
 
 forms:
   test_drive_form:
@@ -34,13 +35,13 @@ forms:
     required_slots:
       - car_make
       - car_model
-      - car_category
 
 
   features_form:
     required_slots:
       - car_make
       - car_model
+      - car_category
 
   compare_cars_form:
     required_slots:
@@ -48,6 +49,8 @@ forms:
       - car_model
       - car_make2
       - car_model2
+      - car_category
+      - car_category2
 
 slots:
   car_make:
@@ -141,8 +144,23 @@ slots:
         entity: car_category
       - type: from_text
         conditions:
-          - active_loop: price_form
+          - active_loop: features_form
             requested_slot: car_category
+          - active_loop: compare_cars_form
+            requested_slot: car_category
+
+
+  car_category2:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: car_category2
+      - type: from_text
+        conditions:
+          - active_loop: compare_cars_form
+            requested_slot: car_category2
+
 
 
   date:
@@ -199,6 +217,15 @@ responses:
 
   utter_ask_car_category:
   - text: "What is the Category of car are you looking for?"
+
+  utter_ask_car_category2:
+  - text: "What is the Category for the second car?"
+
+  utter_features_not_found:
+    - text: "I couldn't find the specific vehicle features. Let me help you find what's available."
+
+  utter_multiple_features_found:
+    - text: "I found multiple variants. Here are the available options:"
 
 session_config:
   session_expiration_time: 60

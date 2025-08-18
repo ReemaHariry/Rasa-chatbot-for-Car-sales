@@ -33,7 +33,7 @@ class ActionShowAvailableModels(Action):
             cursor = connection.cursor()
             
             query = """
-                SELECT 
+                SELECT DISTINCT
                     vm.model_description_e AS model,
                     cat.description_a AS category
                 FROM 

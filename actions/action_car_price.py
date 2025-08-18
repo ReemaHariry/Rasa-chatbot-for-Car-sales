@@ -4,42 +4,36 @@ from rasa_sdk.executor import CollectingDispatcher
 from rasa_sdk.events import SlotSet, ActiveLoop
 import pyodbc
 
-
 class ActionProvideCarPrice(Action):
     def name(self) -> str:
         return "action_provide_car_price"
-    
 
     def run(self, dispatcher, tracker, domain):
         events = []
         
-        
         entities = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
         
-       
         current_car_make = tracker.get_slot('car_make')
         current_car_model = tracker.get_slot('car_model')
-        
         
         new_car_make = entities.get('car_make')
         new_car_model = entities.get('car_model')
         
-        
-        #User provides both make and model
+        # User provides both make and model
         if new_car_make and new_car_model:
             events.append(SlotSet("car_make", new_car_make))
             events.append(SlotSet("car_model", new_car_model))
             car_make = new_car_make
             car_model = new_car_model
         
-        #User provides only new make
+        # User provides only new make
         elif new_car_make and not new_car_model:
             events.append(SlotSet("car_make", new_car_make))
             events.append(SlotSet("car_model", None)) 
             car_make = new_car_make  
             car_model = None
             
-        #User provides only model (keep existing make)  
+        # User provides only model (keep existing make)  
         elif not new_car_make and new_car_model:
             events.append(SlotSet("car_model", new_car_model))
             car_make = current_car_make 
@@ -57,7 +51,6 @@ class ActionProvideCarPrice(Action):
             events.append(ActiveLoop("price_form"))  
             return events
         
-
         try:
             connection = pyodbc.connect(
                 "DRIVER={SQL Anywhere 17};"

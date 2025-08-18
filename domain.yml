@@ -21,6 +21,7 @@ entities:
   - date
   - car_category
   - car_category2
+  - year
 
 forms:
   test_drive_form:
@@ -226,6 +227,15 @@ responses:
 
   utter_multiple_features_found:
     - text: "I found multiple variants. Here are the available options:"
+
+  utter_typo_correction:
+    - text: "I found results for '{corrected_name}' (did you mean this instead of '{original_name}'?)"
+  
+  utter_no_match_with_suggestions:
+    - text: "I couldn't find '{user_input}'. Did you mean one of these: {suggestions}?"
+  
+  utter_no_match_found:
+    - text: "Sorry, I couldn't find any car make matching '{user_input}'. Please check the spelling and try again."
 
 session_config:
   session_expiration_time: 60

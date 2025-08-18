@@ -78,9 +78,9 @@ class ActionProvideCarPrice(Action):
                 JOIN 
                     DBA.vechile_model vm ON mk.make_code = vm.make_code
                 JOIN 
-                    DBA.vehicle v ON vm.model_code = v.vehicle_model
+                    DBA.ws_Eqpt_Category cat ON vm.model_code = cat.vehicle_model
                 JOIN
-                    DBA.vehicle_pricing p ON v.category_id = p.category_id
+                    DBA.vehicle_pricing p ON cat.category_id = p.category_id
                 WHERE 
                     LOWER(mk.make_description_e) = LOWER(?)
                     AND LOWER(vm.model_description_e) = LOWER(?)

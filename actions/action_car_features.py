@@ -71,13 +71,13 @@ class ActionCarFeatures(Action):
 
         try:
             connection = pyodbc.connect(
-                    "DRIVER={SQL Anywhere 17};"
-                    "ServerName=lifedb;"
-                    "DATABASE=carna2;"
-                    "UID=dba;"
-                    "PWD=scw@ch;"
-                    "LINKS=TCPIP(HOST=38.242.217.245;PORT=2638);"
-                )
+                "DRIVER={SQL Anywhere 17};"
+                "ServerName=lifedb;"
+                "DATABASE=carna2;"
+                "UID=dba;"
+                "PWD=scw@ch;"
+                "LINKS=TCPIP(HOST=38.242.217.245;PORT=2638);"
+            )
             cursor = connection.cursor()
 
             query = '''
@@ -100,10 +100,8 @@ class ActionCarFeatures(Action):
                     DBA.vechile_make mk
                 JOIN 
                     DBA.vechile_model vm ON mk.make_code = vm.make_code
-                JOIN 
-                    DBA.vehicle v ON vm.model_code = v.vehicle_model
                 JOIN
-                    DBA.ws_Eqpt_Category cat ON v.category_id = cat.category_id
+                    DBA.ws_Eqpt_Category cat ON vm.model_code = cat.vehicle_model
                 JOIN
                     DBA.car_category_specs s ON cat.category_id = s.category_id
                 WHERE 
@@ -112,17 +110,15 @@ class ActionCarFeatures(Action):
                     AND LOWER(cat.CategoryType) LIKE LOWER(?)
             '''
             
-            cursor.execute(query, (car_make, car_model, car_category))
+            cursor.execute(query, (f"%{car_make}%", f"%{car_model}%", f"%{car_category}%"))
             results = cursor.fetchall()
 
             if results:
-            # Display all results found
                 for i, row in enumerate(results, 1):
-                    actual_make = row[12]  # make_description_e
-                    actual_model = row[13]  # model_description_e
-                    actual_category = row[11]  # CategoryType
+                    actual_make = row[12]  
+                    actual_model = row[13]  
+                    actual_category = row[11]  
                     
-                    # Format features message inline
                     def features_of_car(value, unit="", default="Not specified"):
                         return f"{value}{unit}" if value not in [None, '', 'NULL', 0] else default
                     

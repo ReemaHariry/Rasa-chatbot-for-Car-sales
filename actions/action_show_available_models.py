@@ -13,12 +13,12 @@ class ActionShowAvailableModels(Action):
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
         
         car_make = tracker.get_slot("car_make")
-
+        
         if not car_make:
             dispatcher.utter_message(response="utter_ask_car_make")
             return []
         
-        car_make = car_make.strip()
+        car_make = car_make.strip().title()
         
         try:
             connection = pyodbc.connect(
@@ -30,49 +30,43 @@ class ActionShowAvailableModels(Action):
                 "LINKS=TCPIP(HOST=38.242.217.245;PORT=2638);"
             )
 
-
             cursor = connection.cursor()
             
             query = """
-                SELECT DISTINCT
+                SELECT 
                     vm.model_description_e AS model,
-                    cat.descr_a AS category
+                    cat.description_a AS category
                 FROM 
                     DBA.vechile_make mk
                 JOIN 
                     DBA.vechile_model vm ON mk.make_code = vm.make_code
-                Left JOIN
+                JOIN 
                     DBA.vehicle v ON vm.model_code = v.vehicle_model
-                Left JOIN
+                JOIN 
                     DBA.ws_Eqpt_Category cat ON v.category_id = cat.category_id
                 WHERE 
-                    LOWER(mk.make_description_e) = LOWER(?)
+                    mk.make_description_e = ?
+
             """
             
-            cursor.execute(query, (car_make ,))
+            cursor.execute(query, (car_make,))
             results = cursor.fetchall()
-
+            
+             
             if results:
-                models = []
-                for row in results:
-                    model_name = row[0]
-                    category = row[1]
-                    if category:  
-                        models.append(f"- {model_name} ({category})")
-                    else:
-                        models.append(f"- {model_name}")
-                
+                models = [f"- {row.model} (Category: {row.category})" for row in results]
                 model_list = "\n".join(models)
-                dispatcher.utter_message(text=f"The available models for {car_make} are:\n{model_list}")
+                dispatcher.utter_message(
+                    text=f"The available models for {car_make} are:\n{model_list}"
+                )
             else:
                 dispatcher.utter_message(text=f"No models found for {car_make}.")
-
+            
             cursor.close()
             connection.close()
         
         except pyodbc.Error as e:
             error_msg = str(e).replace('\n', ' ')  
-            print(f"Database error: {error_msg}")
-            dispatcher.utter_message(text="Sorry, I'm having trouble accessing the database right now.")
+            dispatcher.utter_message(text=f"Database error: {error_msg}")
         
         return []

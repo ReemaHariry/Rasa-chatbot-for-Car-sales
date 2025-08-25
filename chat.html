@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Sales Website</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="main-content">
+        <h1>🚗 Premium Car Dealership</h1>
+        <p>Find your perfect vehicle from our extensive collection of new and pre-owned cars. We offer the best deals, financing options, and exceptional customer service.</p>
+    </div>
+
+    
+    <div class="chat-widget-container">
+        
+        <button class="chat-toggle-button" id="chatToggle" onclick="toggleChat()">
+            💬
+        </button>
+        
+        
+        <div class="chat-widget" id="chatWidget">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="avatar">🚗</div>
+                    <div class="chat-header-text">
+                        <h3>Car Sales Assistant</h3>
+                        <p id="statusText">Online</p>
+                    </div>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot" id="statusDot"></div>
+                    <button class="minimize-button" onclick="toggleChat()">−</button>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    👋 Hi! I'm your car sales assistant. I can help you find the perfect vehicle, check our inventory, discuss financing options, or schedule a test drive. How can I assist you today?
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <textarea 
+                        id="chatInput" 
+                        class="chat-input" 
+                        placeholder="Type your message..."
+                        rows="1"
+                        maxlength="500"
+                    ></textarea>
+
+                    <button id="sendButton" class="send-button">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class RasaChatWidget {
+            constructor() {
+                this.socket = null;
+                this.sessionId = this.generateSessionId();
+                this.chatWidget = document.getElementById('chatWidget');
+                this.chatToggle = document.getElementById('chatToggle');
+                this.chatMessages = document.getElementById('chatMessages');
+                this.chatInput = document.getElementById('chatInput');
+                this.sendButton = document.getElementById('sendButton');
+                this.statusDot = document.getElementById('statusDot');
+                this.statusText = document.getElementById('statusText');
+                this.isOpen = false;
+                this.isConnected = false;
+                
+                this.init();
+            }
+
+            generateSessionId() {
+                return 'session_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+            }
+
+            init() {
+                this.setupSocketConnection();
+                this.setupEventListeners();
+                this.setupInputAutoResize();
+            }
+
+            setupSocketConnection() {
+                console.log('🔌 Connecting to Rasa server...');
+                this.socket = io('http://localhost:5005', {
+                    transports: ['websocket', 'polling'],
+                    forceNew: true
+                });
+
+                this.socket.on('connect', () => {
+                    console.log('✅ Connected to Rasa server via SocketIO');
+                    console.log(' Socket ID:', this.socket.id);
+                    this.isConnected = true;
+                    this.updateConnectionStatus(true);
+                });
+
+                this.socket.on('disconnect', (reason) => {
+                    console.log('❌ Disconnected from Rasa server. Reason:', reason);
+                    this.isConnected = false;
+                    this.updateConnectionStatus(false);
+                });
+
+                this.socket.onAny((eventName, data) => {
+                    console.log('Received event:', eventName, 'Data:', data);
+                });
+
+                this.socket.on('bot_uttered', (data) => {
+                    console.log('Received bot_uttered event:', data);
+                    this.hideTypingIndicator();
+                    
+                    let message = '';
+                    if (typeof data === 'string') {
+                        message = data;
+                    } else if (data.text) {
+                        message = data.text;
+                    } else if (data.message) {
+                        message = data.message;
+                    } else {
+                        console.warn(' Unknown bot message format:', data);
+                        message = 'I received your message but had trouble responding.';
+                    }
+                    
+                    this.addBotMessage(message);
+                });
+
+                this.socket.on('bot_response', (data) => {
+                    console.log('Received bot_response event:', data);
+                    this.hideTypingIndicator();
+                    this.addBotMessage(data.text || data.message || 'Response received');
+                });
+
+
+            }
+
+            setupEventListeners() {
+                this.chatInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        this.sendMessage();
+                    }
+                });
+
+                this.sendButton.addEventListener('click', () => {
+                    this.sendMessage();
+                });
+
+                this.chatWidget.addEventListener('transitionend', () => {
+                    if (this.isOpen) {
+                        this.chatInput.focus();
+                    }
+                });
+            }
+
+            setupInputAutoResize() {
+                this.chatInput.addEventListener('input', () => {
+                    this.chatInput.style.height = 'auto';
+                    this.chatInput.style.height = Math.min(this.chatInput.scrollHeight, 80) + 'px';
+                });
+            }
+
+            toggleChat() {
+                this.isOpen = !this.isOpen;
+                
+                if (this.isOpen) {
+                    this.chatWidget.classList.add('open');
+                    this.chatToggle.classList.add('active');
+                    this.chatToggle.innerHTML = '✕';
+                    setTimeout(() => this.chatInput.focus(), 300);
+                } else {
+                    this.chatWidget.classList.remove('open');
+                    this.chatToggle.classList.remove('active');
+                    this.chatToggle.innerHTML = '💬';
+                }
+            }
+
+            openChat() {
+                if (!this.isOpen) {
+                    this.toggleChat();
+                }
+            }
+
+            sendMessage() {
+                const message = this.chatInput.value.trim();
+                if (!message || !this.isConnected) {
+                    console.warn('⚠️ Cannot send message. Connected:', this.isConnected, 'Message:', message);
+                    return;
+                }
+
+                this.addUserMessage(message);
+                this.chatInput.value = '';
+                this.chatInput.style.height = 'auto';
+                this.showTypingIndicator();
+
+                console.log('Sending message to Rasa:', message);
+                console.log('Session ID:', this.sessionId);
+                
+                const messageData = {
+                    message: message,
+                    session_id: this.sessionId,
+                    sender: this.sessionId
+                };
+                
+                console.log('Message data being sent:', messageData);
+                
+                this.socket.emit('user_uttered', messageData);
+                this.socket.emit('user_message', messageData);
+            
+            }
+
+            addUserMessage(text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message user';
+                messageDiv.innerHTML = `
+                    <div class="message-content">${this.escapeHtml(text)}</div>
+                `;
+                this.chatMessages.appendChild(messageDiv);
+                this.scrollToBottom();
+            }
+
+            addBotMessage(text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message bot';
+                messageDiv.innerHTML = `
+                    <div class="message-content">${this.escapeHtml(text)}</div>
+                `;
+                this.chatMessages.appendChild(messageDiv);
+                this.scrollToBottom();
+            }
+
+            addSystemMessage(text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'welcome-message';
+                messageDiv.textContent = text;
+                this.chatMessages.appendChild(messageDiv);
+                this.scrollToBottom();
+            }
+
+            showTypingIndicator() {
+                const existingIndicator = document.querySelector('.typing-indicator');
+                if (existingIndicator) return;
+
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'message bot';
+                typingDiv.innerHTML = `
+                    <div class="typing-indicator" style="display: flex;">
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                `;
+                this.chatMessages.appendChild(typingDiv);
+                this.scrollToBottom();
+            }
+
+            hideTypingIndicator() {
+                const typingIndicator = document.querySelector('.typing-indicator');
+                if (typingIndicator) {
+                    typingIndicator.parentElement.remove();
+                }
+            }
+
+            updateConnectionStatus(connected) {
+                if (connected) {
+                    this.statusDot.style.background = '#27ae60';
+                    this.statusText.textContent = 'Online';
+                    this.sendButton.disabled = false;
+                } else {
+                    this.statusDot.style.background = '#e74c3c';
+                    this.statusText.textContent = 'Offline';
+                    this.sendButton.disabled = true;
+                }
+            }
+
+            scrollToBottom() {
+                setTimeout(() => {
+                    this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+                }, 100);
+            }
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+        }
+
+        function toggleChat() {
+            window.chatWidget.toggleChat();
+        }
+
+        function openChat() {
+            window.chatWidget.openChat();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.chatWidget = new RasaChatWidget();
+        });
+    </script>
+</body>
+</html>

@@ -3,6 +3,7 @@ from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
 from rasa_sdk.events import SlotSet, ActiveLoop
 import pyodbc
+from rapidfuzz import process, fuzz
 
 class ActionProvideCarPrice(Action):
     def name(self) -> str:
@@ -19,27 +20,23 @@ class ActionProvideCarPrice(Action):
         new_car_make = entities.get('car_make')
         new_car_model = entities.get('car_model')
         
-        # User provides both make and model
         if new_car_make and new_car_model:
             events.append(SlotSet("car_make", new_car_make))
             events.append(SlotSet("car_model", new_car_model))
             car_make = new_car_make
             car_model = new_car_model
         
-        # User provides only new make
         elif new_car_make and not new_car_model:
             events.append(SlotSet("car_make", new_car_make))
             events.append(SlotSet("car_model", None)) 
             car_make = new_car_make  
             car_model = None
             
-        # User provides only model (keep existing make)  
         elif not new_car_make and new_car_model:
             events.append(SlotSet("car_model", new_car_model))
             car_make = current_car_make 
             car_model = new_car_model
             
-        # No new entities in current message
         else:
             car_make = current_car_make
             car_model = current_car_model
@@ -50,7 +47,7 @@ class ActionProvideCarPrice(Action):
         if not car_model:
             events.append(ActiveLoop("price_form"))  
             return events
-        
+
         try:
             connection = pyodbc.connect(
                 "DRIVER={SQL Anywhere 17};"
@@ -61,6 +58,28 @@ class ActionProvideCarPrice(Action):
                 "LINKS=TCPIP(HOST=38.242.217.245;PORT=2638);"
             )
             cursor = connection.cursor()
+
+            cursor.execute("SELECT DISTINCT make_description_e FROM DBA.vechile_make")
+            valid_makes = [row[0] for row in cursor.fetchall()]
+
+            # Fuzzy match car_make
+            best_make, score_make, _ = process.extractOne(car_make, valid_makes, scorer=fuzz.ratio)
+            if score_make > 70:
+                car_make = best_make
+
+            cursor.execute("""
+                SELECT DISTINCT vm.model_description_e
+                FROM DBA.vechile_make mk
+                JOIN DBA.vechile_model vm ON mk.make_code = vm.make_code
+                WHERE LOWER(mk.make_description_e) = LOWER(?)
+            """, (car_make,))
+            valid_models = [row[0] for row in cursor.fetchall()]
+
+            best_model, score_model, _ = process.extractOne(
+                car_model, valid_models, scorer=fuzz.ratio
+            )
+            if score_model > 80:
+                car_model = best_model
 
             query = """
                 SELECT 

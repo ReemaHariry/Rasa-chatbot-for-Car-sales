@@ -139,3 +139,6 @@ Used to compare features of different car models
 
 5. **Start the model server**
 `Run: rasa run shell`
+
+6. **Run the interface using socketio**
+`rasa run --enable-api --cors "*" --debug --connector socketio --port 5005`

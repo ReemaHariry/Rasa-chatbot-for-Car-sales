@@ -14,7 +14,6 @@ class ActionCompareCars(Action):
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
         events = []
 
-        # Get entities from current message
         entities = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
 
         current_make = tracker.get_slot("car_make")
@@ -97,15 +96,16 @@ class ActionCompareCars(Action):
             events.append(ActiveLoop("compare_cars_form"))
             return events
 
+        connection = None
         try:
             connection = pyodbc.connect(
-                    "DRIVER={SQL Anywhere 17};"
-                    "ServerName=lifedb;"
-                    "DATABASE=carna2;"
-                    "UID=dba;"
-                    "PWD=scw@ch;"
-                    "LINKS=TCPIP(HOST=38.242.217.245;PORT=2638);"
-                )
+                "DRIVER={SQL Anywhere 17};"
+                "ServerName=lifedb;"
+                "DATABASE=carna2;"
+                "UID=dba;"
+                "PWD=scw@ch;"
+                "LINKS=TCPIP(HOST=38.242.217.245;PORT=2638);"
+            )
             cursor = connection.cursor()
 
             print(f"DEBUG: Comparing cars - Make1: {car_make}, Model1: {car_model}, Make2: {car_make2}, Model2: {car_model2}")
@@ -123,33 +123,36 @@ class ActionCompareCars(Action):
                     s.acceleration,
                     s.passenger_no,
                     s.max_load,
+                    cat.CategoryType,
+                    mk.make_description_e AS make,
+                    vm.model_description_e AS model
                 FROM 
                     DBA.vechile_make mk
                 JOIN 
                     DBA.vechile_model vm ON mk.make_code = vm.make_code
-                JOIN 
-                    DBA.vehicle v ON vm.model_code = v.vehicle_model
                 JOIN
-                    DBA.ws_Eqpt_Category cat ON v.category_id = cat.category_id
+                    DBA.ws_Eqpt_Category cat ON vm.model_code = cat.vehicle_model
                 JOIN
                     DBA.car_category_specs s ON cat.category_id = s.category_id
                 WHERE 
                     LOWER(mk.make_description_e) LIKE LOWER(?)
                     AND LOWER(vm.model_description_e) LIKE LOWER(?)
                     AND LOWER(cat.CategoryType) LIKE LOWER(?)
+
             '''
 
-            cursor.execute(query, (car_make, car_model,car_category))
-            results1 = cursor.fetchall()
+            cursor.execute(query, (f"%{car_make}%", f"%{car_model}%", f"%{car_category}%"))
+            results1 = cursor.fetchone()
+            
 
-            cursor.execute(query, (car_make2, car_model2,car_category2))
-            results2 = cursor.fetchall()
+            cursor.execute(query, (f"%{car_make2}%", f"%{car_model2}%", f"%{car_category2}%"))
+            results2 = cursor.fetchone()
 
-            results = results1 + results2
+            results = [r for r in (results1, results2) if r]
 
-            if not results:
-                dispatcher.utter_message(text="Sorry, I couldn't find data for these cars.")
-                return []
+            if len(results) < 2:
+                dispatcher.utter_message(text="Sorry, I couldn't find data for one or both cars.")
+                return events
 
             def features_of_car(value, unit="", default="Not specified"):
                 return f"{value}{unit}" if value not in [None, '', 'NULL', 0] else default
@@ -161,23 +164,20 @@ class ActionCompareCars(Action):
                     f"- Engine Capacity: {features_of_car(row.engine_capacity)}\n"
                     f"- Cylinders: {features_of_car(row.no_cylinders)}\n"
                     f"- Valves: {features_of_car(row.no_valves)}\n"
+                    f"- Forward Gears: {features_of_car(row.no_forward_gear)}\n"
                     f"- Horse Power: {features_of_car(row.horse_power)}\n"
-                    f"- Injection Type: {features_of_car(row.injection_type)}\n"
                     f"- Fuel Type: {features_of_car(row.fuel_type)}\n"
                     f"- Gearbox Type: {features_of_car(row.gearbox_type)}\n"
                     f"- Max Speed: {features_of_car(row.maximum_speed)}\n"
                     f"- Acceleration: {features_of_car(row.acceleration)}\n"
-                    f"- Dimensions: {features_of_car(row.lenght_width_hight)}\n"
-                    f"- Power Steering: {features_of_car(row.power_steering)}\n"
-                    f"- Air Conditioning: {features_of_car(row.air_conditioning)}\n"
-                    f"- Price: {features_of_car(row.selling_price, ' RM')}"
+                    f"- Passenger Capacity: {features_of_car(row.passenger_no)}\n"
+                    f"- Max Load: {features_of_car(row.max_load)}\n"
                 )
                 messages.append(car_info)
 
             comparison_text = "\n\n".join(messages)
             dispatcher.utter_message(text=f"Here's a comparison of the two cars:\n\n{comparison_text}")
 
-            connection.close()
 
         except pyodbc.Error as e:
             error_details = str(e).replace('\n', ' ')
@@ -191,5 +191,7 @@ class ActionCompareCars(Action):
                 text="Sorry, something went wrong while retrieving the vehicle features. Please try again."
             )
 
-
+        finally:
+            if connection:
+                connection.close()
         return events

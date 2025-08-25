@@ -70,5 +70,23 @@
         "phone_number": "2345678543",
         "car_make": "Audi",
         "car_model": "RS3"
+    },
+    {
+        "user_name": "alooooo",
+        "phone_number": "what is toyota models?",
+        "car_make": "Toyota",
+        "car_model": "what is the available models?"
+    },
+    {
+        "user_name": "hi",
+        "phone_number": "nxsj\\",
+        "car_make": "hi",
+        "car_model": "hsl"
+    },
+    {
+        "user_name": "bmw",
+        "phone_number": "320i",
+        "car_make": "BMW",
+        "car_model": "supra"
     }
 ]

@@ -1,4 +1,3 @@
-# actions/fuzzy_service.py
 from typing import List, Optional, Tuple
 from rapidfuzz import fuzz, process
 import re
@@ -13,10 +12,7 @@ class FuzzyMatchingService:
         self._car_categories_cache = None
     
     def calculate_similarity(self, text1: str, text2: str) -> float:
-        """
-        Calculate similarity using RapidFuzz (much more accurate than difflib)
-        Returns score from 0-100, normalized to 0.0-1.0 for consistency
-        """
+        
         if not text1 or not text2:
             return 0.0
         

@@ -14,7 +14,6 @@ class ActionCarFeatures(Action):
     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
         events = []
 
-        # Get entities from current message
         entities = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
 
         current_make=tracker.get_slot("car_make")

@@ -13,6 +13,11 @@
 action_endpoint:
   url: "http://localhost:5055/webhook"
 
+socket_io:
+  user_message_evt: user_uttered
+  bot_message_evt: bot_uttered
+  session_persistence: true
+
 # Tracker store which is used to store the conversations.
 # By default the conversations are stored in memory.
 # https://rasa.com/docs/rasa/tracker-stores

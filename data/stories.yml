@@ -21,12 +21,28 @@ stories:
         - car_make: "Honda"
     - action: action_show_available_models 
 
+    
 - story: ask about dealership
   steps:
   - intent: ask_dealership
   - action: utter_dealership_info
 
 
+#### talking info about user when he asks about the price ####
 
+- story: user provides info
+  steps:
+  - intent: ask_price
+  - action: price_form
+  - active_loop: price_form
+  - action: price_form
+  - active_loop: null
+  - action: action_provide_car_price
+  - intent: affirm
+  - action: user_info_form
+  - active_loop: user_info_form
+  - action: user_info_form
+  - active_loop: null
+  - action: action_save_user_info
 
 

@@ -191,6 +191,42 @@ nlu:
     - What's the comparison between it and [BMW](car_make2) [X6](car_model2) [SUV](car_category2)
     - compare between it and between the [Toyota](car_make2) [Camry](car_model2) [sedan](car_category2)
 
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - yup
+    - sure
+    - of course
+    - please do
+    - definitely
+    - sounds good
+    - okay
+    - ok
+    - alright
+    - sure, why not
+    - yes please
+    - I want that
+    - go ahead
+    - I agree
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - not really
+    - I don’t think so
+    - no thanks
+    - nah
+    - no, that’s fine
+    - don’t want that
+    - not interested
+    - leave it
+    - forget it
+    - never mind
+    - no please
+
+
 
 
 - lookup: car_make

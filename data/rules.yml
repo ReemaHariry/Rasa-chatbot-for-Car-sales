@@ -12,6 +12,11 @@ rules:
   - intent: bot_challenge
   - action: utter_iamabot
 
+- rule: User declines to provide info
+  steps:
+    - intent: deny
+    - action: utter_no_problem
+
 
 - rule: activate price form
   steps:
@@ -37,6 +42,20 @@ rules:
     - intent: car_comparison
     - action: compare_cars_form
     - active_loop: compare_cars_form
+
+- rule: activate user info form
+  steps:
+    - intent: affirm
+    - action: user_info_form
+    - active_loop: user_info_form
+
+- rule: submit user info form
+  condition:
+    - active_loop: user_info_form
+  steps:
+    - action: user_info_form
+    - active_loop: null
+    - action: action_save_user_info
 
 
 - rule: submit test drive form

@@ -3,7 +3,6 @@ from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
 from rasa_sdk.events import SlotSet, ActiveLoop
 import pyodbc
-from rapidfuzz import process, fuzz
 
 class ActionProvideCarPrice(Action):
     def name(self) -> str:
@@ -59,28 +58,6 @@ class ActionProvideCarPrice(Action):
             )
             cursor = connection.cursor()
 
-            cursor.execute("SELECT DISTINCT make_description_e FROM DBA.vechile_make")
-            valid_makes = [row[0] for row in cursor.fetchall()]
-
-            # Fuzzy match car_make
-            best_make, score_make, _ = process.extractOne(car_make, valid_makes, scorer=fuzz.ratio)
-            if score_make > 70:
-                car_make = best_make
-
-            cursor.execute("""
-                SELECT DISTINCT vm.model_description_e
-                FROM DBA.vechile_make mk
-                JOIN DBA.vechile_model vm ON mk.make_code = vm.make_code
-                WHERE LOWER(mk.make_description_e) = LOWER(?)
-            """, (car_make,))
-            valid_models = [row[0] for row in cursor.fetchall()]
-
-            best_model, score_model, _ = process.extractOne(
-                car_model, valid_models, scorer=fuzz.ratio
-            )
-            if score_model > 80:
-                car_model = best_model
-
             query = """
                 SELECT 
                     p.selling_price AS price,
@@ -103,12 +80,14 @@ class ActionProvideCarPrice(Action):
             if result:
                 price = result[0][0]
                 currency = result[0][1]
+                
                 dispatcher.utter_message(
-                    text=f"The price of the {car_make} {car_model} is {price} {currency}."
+                    text="Would you like to provide your contact information so that we may reach out to you with pricing details."
                 )
+
             else:
                 dispatcher.utter_message(
-                    text=f"Sorry, I couldn't find pricing information for {car_make} {car_model}."
+                    text="Would you like to provide your contact information so that we may reach out to you with pricing details."
                 )
 
             cursor.close()

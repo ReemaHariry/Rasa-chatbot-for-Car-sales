@@ -16,6 +16,8 @@ intents:
   - provide_phone
   - provide_email
   - provide_car_model
+  - confirm_identity_yes    
+  - confirm_identity_no
 
 
 entities:
@@ -192,8 +194,6 @@ slots:
           - active_loop: compare_cars_form
             requested_slot: car_category2
 
-
-
   date:
     type: text
     mappings:
@@ -205,6 +205,14 @@ slots:
     mappings:
       - type: custom
 
+  # NEW SLOT FOR USER CONFIRMATION
+  awaiting_user_confirmation:
+    type: bool
+    initial_value: false
+    influence_conversation: false
+    mappings:
+      - type: custom
+
 actions:
   - action_show_available_models 
   - action_provide_car_price 
@@ -212,6 +220,7 @@ actions:
   - action_provide_car_features
   - action_compare_cars
   - action_save_user_info
+  - action_handle_user_confirmation
 
 
 responses:  

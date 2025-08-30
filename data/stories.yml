@@ -20,17 +20,14 @@ stories:
     - slot_was_set:
         - car_make: "Honda"
     - action: action_show_available_models 
-
     
 - story: ask about dealership
   steps:
   - intent: ask_dealership
   - action: utter_dealership_info
 
-
-#### talking info about user when he asks about the price ####
-
-- story: user provides info
+# FIRST TIME USER - NO EXISTING INFO
+- story: first time user asks price and provides info
   steps:
   - intent: ask_price
   - action: price_form
@@ -44,3 +41,45 @@ stories:
   - action: user_info_form
   - active_loop: null
   - action: action_save_user_info
+
+# RETURNING USER - CONFIRMS IDENTITY
+- story: returning user confirms identity
+  steps:
+  - intent: ask_price
+  - action: price_form
+  - active_loop: price_form
+  - action: price_form
+  - active_loop: null
+  - action: action_provide_car_price
+  - intent: confirm_identity_yes
+  - action: action_provide_car_price
+
+# DIFFERENT USER - DENIES IDENTITY AND PROVIDES NEW INFO
+- story: different user provides new info
+  steps:
+  - intent: ask_price
+  - action: price_form
+  - active_loop: price_form
+  - action: price_form
+  - active_loop: null
+  - action: action_provide_car_price
+  - intent: confirm_identity_no
+  - action: action_provide_car_price
+  - intent: affirm
+  - action: user_info_form
+  - active_loop: user_info_form
+  - action: user_info_form
+  - active_loop: null
+  - action: action_save_user_info
+
+# USER DECLINES TO PROVIDE CONTACT INFO
+- story: user declines contact info
+  steps:
+  - intent: ask_price
+  - action: price_form
+  - active_loop: price_form
+  - action: price_form
+  - active_loop: null
+  - action: action_provide_car_price
+  - intent: deny
+  - action: utter_no_problem

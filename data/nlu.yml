@@ -213,7 +213,7 @@ nlu:
     - absolutely
     - sure
     - it is me
-    
+
 
 - intent: deny
   examples: |
@@ -267,9 +267,31 @@ nlu:
     - [corolla](car_model)
     - [prius](car_model)
 
+- intent: confirm_identity_yes
+  examples: |
+    - yes I am
+    - yes that's me
+    - yes
+    - that's correct
+    - yes I'm [farah](user_name)
+    - correct
+    - yeah that's me
+    - yes that's right
+    - yep
+    - exactly
 
-
-
+- intent: confirm_identity_no
+  examples: |
+    - no I'm not
+    - no that's not me
+    - no
+    - that's not correct
+    - no I'm someone else
+    - I'm not [farah](user_name)
+    - different person
+    - no that's wrong
+    - nope
+    - not me
 
 - lookup: car_make
   examples: |

@@ -1,4 +1,3 @@
-
 version: "3.1"
 
 rules:
@@ -12,11 +11,6 @@ rules:
   steps:
   - intent: bot_challenge
   - action: utter_iamabot
-
-- rule: User declines to provide info
-  steps:
-    - intent: deny
-    - action: utter_no_problem
 
 # FORM ACTIVATION RULES
 - rule: activate price form
@@ -43,14 +37,30 @@ rules:
     - action: compare_cars_form
     - active_loop: compare_cars_form
 
-- rule: activate user info form
+# USER IDENTITY CONFIRMATION RULES (NEW INTENTS)
+- rule: user confirms identity
+  steps:
+    - intent: confirm_identity_yes
+    - action: action_provide_car_price
+
+- rule: user denies identity  
+  steps:
+    - intent: confirm_identity_no
+    - action: action_provide_car_price
+
+# CONTACT INFO COLLECTION RULES
+- rule: activate user info form when user wants to provide info
   steps:
     - intent: affirm
     - action: user_info_form
     - active_loop: user_info_form
+
+- rule: User declines to provide info
+  steps:
+    - intent: deny
+    - action: utter_no_problem
     
 # FORM SUBMISSION RULES
-
 - rule: submit user info form
   condition:
     - active_loop: user_info_form
@@ -90,6 +100,3 @@ rules:
     - action: compare_cars_form
     - active_loop: null
     - action: action_compare_cars
-
-
- 

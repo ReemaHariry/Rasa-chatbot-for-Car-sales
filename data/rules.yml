@@ -1,3 +1,4 @@
+
 version: "3.1"
 
 rules:
@@ -17,13 +18,12 @@ rules:
     - intent: deny
     - action: utter_no_problem
 
-
+# FORM ACTIVATION RULES
 - rule: activate price form
   steps:
     - intent: ask_price
     - action: price_form
     - active_loop: price_form
-
 
 - rule: activate features form
   steps:
@@ -48,6 +48,8 @@ rules:
     - intent: affirm
     - action: user_info_form
     - active_loop: user_info_form
+    
+# FORM SUBMISSION RULES
 
 - rule: submit user info form
   condition:
@@ -56,7 +58,6 @@ rules:
     - action: user_info_form
     - active_loop: null
     - action: action_save_user_info
-
 
 - rule: submit test drive form
   condition:
@@ -89,3 +90,6 @@ rules:
     - action: compare_cars_form
     - active_loop: null
     - action: action_compare_cars
+
+
+ 

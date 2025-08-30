@@ -12,6 +12,11 @@ intents:
   - car_comparison
   - affirm
   - deny
+  - provide_name
+  - provide_phone
+  - provide_email
+  - provide_car_model
+
 
 entities:
   - car_make
@@ -25,6 +30,7 @@ entities:
   - car_category
   - car_category2
   - year
+  
 
 forms:
   test_drive_form:

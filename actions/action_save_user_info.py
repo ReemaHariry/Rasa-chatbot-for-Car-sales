@@ -57,7 +57,7 @@ class ActionSaveInfo(Action):
 
         except Exception as e:
             dispatcher.utter_message(
-                text=f"⚠️ Sorry, something went wrong while saving your info. ({str(e)})"
+                text=f"⚠ Sorry, something went wrong while saving your info. ({str(e)})"
             )
 
         return []

@@ -44,5 +44,3 @@ stories:
   - action: user_info_form
   - active_loop: null
   - action: action_save_user_info
-
-

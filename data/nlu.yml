@@ -209,6 +209,11 @@ nlu:
     - I want that
     - go ahead
     - I agree
+    - that's right
+    - absolutely
+    - sure
+    - it is me
+    
 
 - intent: deny
   examples: |
@@ -225,6 +230,43 @@ nlu:
     - forget it
     - never mind
     - no please
+    - not me
+    - different person
+    - I'm someone else
+
+
+- intent: provide_name
+  examples: |
+    - [doha](user_name)
+    - my name is [john](user_name)
+    - [sarah](user_name)
+    - I'm [ahmed](user_name)
+    - [mohammed](user_name)
+
+- intent: provide_phone
+  examples: |
+    - [345678906543](phone_number)
+    - [01234567890](phone_number)
+    - [+201234567890](phone_number)
+    - my number is [01012345678](phone_number)
+
+- intent: provide_email
+  examples: |
+    - [doha88@gmail.com](email)
+    - [john.doe@email.com](email)
+    - [user@domain.com](email)
+    - my email is [test@example.com](email)
+
+- intent: provide_car_model
+  examples: |
+    - [m8](car_model)
+    - [yaris](car_model)
+    - [camry](car_model)
+    - [accord](car_model)
+    - [civic](car_model)
+    - [corolla](car_model)
+    - [prius](car_model)
+
 
 
 

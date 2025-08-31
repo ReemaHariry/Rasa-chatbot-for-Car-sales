@@ -39,6 +39,8 @@ class ActionHandlePriceInquiry(Action):
         
         # Second condition: User has contact info but asking about different car
         elif (user_name or phone_number or email) and (car_make != previous_car_make or car_model != previous_car_model):
+            # Set a flag to indicate we're in identity confirmation context
+            events.append(SlotSet("awaiting_user_confirmation", True))
             dispatcher.utter_message(response="utter_ask_same_person")
             return events
         
@@ -62,12 +64,27 @@ class ActionHandleUserConfirmation(Action):
         # Get user's intent
         user_intent = tracker.latest_message.get('intent', {}).get('name', '')
         
+        # Check if we're in identity confirmation context
+        awaiting_confirmation = tracker.get_slot("awaiting_user_confirmation")
+        
         if user_intent == 'confirm_identity_yes':
             # User confirms they are the same person
             # Update the database with new car info
+            events.append(SlotSet("awaiting_user_confirmation", False))
             events.append(FollowupAction("action_update_user_car_info"))
+        elif user_intent in ['confirm_identity_no', 'deny'] and awaiting_confirmation:
+            # User is different person or doesn't want to confirm (in identity context)
+            events.append(SlotSet("awaiting_user_confirmation", False))
+            # Clear the previous user's information to collect new info
+            events.append(SlotSet("user_name", None))
+            events.append(SlotSet("phone_number", None))
+            events.append(SlotSet("email", None))
+            dispatcher.utter_message(response="utter_ask_contact_info")
+        elif user_intent == 'deny' and not awaiting_confirmation:
+            # User denies providing contact info (general context)
+            dispatcher.utter_message(response="utter_no_problem")
         else:
-            # User is different person or doesn't want to confirm
+            # Default fallback
             dispatcher.utter_message(response="utter_ask_contact_info")
         
         return events
@@ -153,4 +170,7 @@ class ActionUpdateUserCarInfo(Action):
                 text=f"⚠ Sorry, something went wrong while updating your info. ({str(e)})"
             )
         
-        return []
+        # Reset the confirmation flag
+        events = []
+        events.append(SlotSet("awaiting_user_confirmation", False))
+        return events

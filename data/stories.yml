@@ -81,3 +81,25 @@ stories:
   - action: user_info_form
   - active_loop: null
   - action: action_save_user_info
+
+- story: user says no to identity confirmation and provides new contact info
+  steps:
+  - intent: confirm_identity_no
+  - action: action_handle_user_confirmation
+  - intent: affirm
+  - action: user_info_form
+  - active_loop: user_info_form
+  - action: user_info_form
+  - active_loop: null
+  - action: action_save_user_info
+
+- story: different person provides contact info after identity confirmation
+  steps:
+  - intent: confirm_identity_no
+  - action: action_handle_user_confirmation
+  - intent: affirm
+  - action: user_info_form
+  - active_loop: user_info_form
+  - action: user_info_form
+  - active_loop: null
+  - action: action_save_user_info

@@ -316,6 +316,14 @@ nlu:
     - different
     - someone else
     - I'm someone else
+    - no
+    - nope
+    - not the same
+    - different person
+    - I'm different
+    - not me
+    - no that's not me
+    - I'm not the same person
 
 - lookup: car_make
   examples: |

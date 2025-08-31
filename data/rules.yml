@@ -46,10 +46,7 @@ rules:
     - action: user_info_form
     - active_loop: user_info_form
 
-- rule: User declines to provide info
-  steps:
-    - intent: deny
-    - action: utter_no_problem
+
 
 - rule: handle user confirmation for same person
   steps:
@@ -60,6 +57,11 @@ rules:
   steps:
     - intent: confirm_identity_no
     - action: action_handle_user_confirmation
+
+- rule: User declines to provide info
+  steps:
+    - intent: deny
+    - action: utter_no_problem
       
 # FORM SUBMISSION RULES
 - rule: submit user info form

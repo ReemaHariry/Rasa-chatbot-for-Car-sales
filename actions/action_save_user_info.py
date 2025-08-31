@@ -26,6 +26,7 @@ class ActionSaveInfo(Action):
         source = "chatbot"
 
         try:
+            # Connect to your SQL Anywhere database
             conn = pyodbc.connect(
                 "DRIVER={SQL Anywhere 17};"
                 "ServerName=lifedb;"
@@ -36,6 +37,7 @@ class ActionSaveInfo(Action):
             )
             cursor = conn.cursor()
 
+            # Insert user info
             cursor.execute(
                 """
                 INSERT INTO user_info

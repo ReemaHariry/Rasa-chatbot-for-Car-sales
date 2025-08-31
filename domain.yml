@@ -211,6 +211,18 @@ slots:
     mappings:
       - type: custom
 
+  previous_car_make:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  previous_car_model:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
 actions:
   - action_show_available_models 
   - action_provide_car_price 
@@ -221,7 +233,9 @@ actions:
   - action_submit_car2_form
   - action_compare_cars
   - action_save_user_info
+  - action_handle_price_inquiry
   - action_handle_user_confirmation
+  - action_update_user_car_info
 
 responses:  
   utter_greet:
@@ -277,6 +291,12 @@ responses:
 
   utter_no_problem:
   - text: "No problem! Let me know if you have any other questions."
+
+  utter_ask_contact_info:
+  - text: "Would you like to leave your contact information so we can contact you for pricing information?"
+
+  utter_ask_same_person:
+  - text: "Are you the same person who provided contact information earlier?"
 
 session_config:
   session_expiration_time: 60

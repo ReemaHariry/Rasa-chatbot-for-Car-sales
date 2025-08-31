@@ -26,15 +26,16 @@ stories:
   - intent: ask_dealership
   - action: utter_dealership_info
 
-# FIRST TIME USER - NO EXISTING INFO
-- story: first time user asks price and provides info
+#### talking info about user when he asks about the price ####
+
+- story: new user asks about price and provides contact info
   steps:
   - intent: ask_price
   - action: price_form
   - active_loop: price_form
   - action: price_form
   - active_loop: null
-  - action: action_provide_car_price
+  - action: action_handle_price_inquiry
   - intent: affirm
   - action: user_info_form
   - active_loop: user_info_form
@@ -42,45 +43,41 @@ stories:
   - active_loop: null
   - action: action_save_user_info
 
-# RETURNING USER - CONFIRMS IDENTITY
-- story: returning user confirms identity
+- story: new user asks about price but declines contact info
   steps:
   - intent: ask_price
   - action: price_form
   - active_loop: price_form
   - action: price_form
   - active_loop: null
-  - action: action_provide_car_price
-  - intent: confirm_identity_yes
-  - action: action_provide_car_price
-
-# DIFFERENT USER - DENIES IDENTITY AND PROVIDES NEW INFO
-- story: different user provides new info
-  steps:
-  - intent: ask_price
-  - action: price_form
-  - active_loop: price_form
-  - action: price_form
-  - active_loop: null
-  - action: action_provide_car_price
-  - intent: confirm_identity_no
-  - action: action_provide_car_price
-  - intent: affirm
-  - action: user_info_form
-  - active_loop: user_info_form
-  - action: user_info_form
-  - active_loop: null
-  - action: action_save_user_info
-
-# USER DECLINES TO PROVIDE CONTACT INFO
-- story: user declines contact info
-  steps:
-  - intent: ask_price
-  - action: price_form
-  - active_loop: price_form
-  - action: price_form
-  - active_loop: null
-  - action: action_provide_car_price
+  - action: action_handle_price_inquiry
   - intent: deny
   - action: utter_no_problem
 
+- story: existing user asks about different car and confirms same person
+  steps:
+  - intent: ask_price
+  - action: price_form
+  - active_loop: price_form
+  - action: price_form
+  - active_loop: null
+  - action: action_handle_price_inquiry
+  - intent: confirm_identity_yes
+  - action: action_handle_user_confirmation
+
+- story: existing user asks about different car but is different person
+  steps:
+  - intent: ask_price
+  - action: price_form
+  - active_loop: price_form
+  - action: price_form
+  - active_loop: null
+  - action: action_handle_price_inquiry
+  - intent: confirm_identity_no
+  - action: action_handle_user_confirmation
+  - intent: affirm
+  - action: user_info_form
+  - active_loop: user_info_form
+  - action: user_info_form
+  - active_loop: null
+  - action: action_save_user_info

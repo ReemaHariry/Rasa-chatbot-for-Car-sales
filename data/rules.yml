@@ -19,6 +19,14 @@ rules:
     - action: price_form
     - active_loop: price_form
 
+- rule: handle price inquiry after form submission
+  condition:
+    - active_loop: price_form
+  steps:
+    - action: price_form
+    - active_loop: null
+    - action: action_handle_price_inquiry
+
 - rule: activate features form
   steps:
     - intent: ask_features
@@ -42,6 +50,16 @@ rules:
   steps:
     - intent: deny
     - action: utter_no_problem
+
+- rule: handle user confirmation for same person
+  steps:
+    - intent: confirm_identity_yes
+    - action: action_handle_user_confirmation
+
+- rule: handle user confirmation for different person
+  steps:
+    - intent: confirm_identity_no
+    - action: action_handle_user_confirmation
       
 # FORM SUBMISSION RULES
 - rule: submit user info form
@@ -60,13 +78,7 @@ rules:
     - active_loop: null
     - action: action_schedule_test_drive
 
-- rule: submit price form
-  condition:
-    - active_loop: price_form
-  steps:
-    - action: price_form
-    - active_loop: null
-    - action: action_provide_car_price
+
 
 - rule: submit features form
   condition:

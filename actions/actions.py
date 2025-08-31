@@ -13,6 +13,9 @@ from .action_compare_cars import ActionStartCarComparison
 from .action_compare_cars import ActionSubmitCar1Form
 from .action_compare_cars import ActionSubmitCar2Form
 from .action_save_user_info import ActionSaveInfo
+from .action_handle_price_inquiry import ActionHandlePriceInquiry
+from .action_handle_price_inquiry import ActionHandleUserConfirmation
+from .action_handle_price_inquiry import ActionUpdateUserCarInfo
 
 __all__ = [
     'ActionShowAvailableModels',
@@ -23,6 +26,9 @@ __all__ = [
     'ActionSaveInfo',
     'ActionStartCarComparison',
     'ActionSubmitCar1Form',
-    'ActionSubmitCar2Form'
+    'ActionSubmitCar2Form',
+    'ActionUpdateUserCarInfo',
+    'ActionHandleUserConfirmation',
+    'ActionHandlePriceInquiry'
     ]
 

@@ -166,6 +166,19 @@ nlu:
     - what's your location?
     - when do you open?
 
+- intent: ask_free_options
+  examples: |
+    - are there free cars
+    - do you have any free vehicles
+    - are there any free options
+    - free cars available
+    - any free vehicles
+    - do you offer free cars
+    - are there promotional vehicles
+    - any promotional offers
+    - free car options
+    - are there any freebies
+
 - intent: car_comparison
   examples: |
     - i want to make a comparison
@@ -207,10 +220,15 @@ nlu:
     - I want that
     - go ahead
     - I agree
-    - that's right
     - absolutely
     - sure
-    - it is me
+    - yes I would like to
+    - yes please do
+    - that sounds good
+    - I'd like to
+    - please
+    - go ahead
+    - sure thing
 
 
 - intent: deny
@@ -228,9 +246,9 @@ nlu:
     - forget it
     - never mind
     - no please
-    - not me
-    - different person
-    - I'm someone else
+    - I don't want to
+    - not interested
+    - no thank you
 
 
 - intent: provide_name
@@ -269,27 +287,35 @@ nlu:
   examples: |
     - yes I am
     - yes that's me
-    - yes
     - that's correct
     - yes I'm [farah](user_name)
     - correct
     - yeah that's me
     - yes that's right
-    - yep
     - exactly
+    - same person
+    - that's me
+    - I am the same person
+    - yes same person
+    - same user
+    - I'm the same person
 
 - intent: confirm_identity_no
   examples: |
     - no I'm not
     - no that's not me
-    - no
     - that's not correct
     - no I'm someone else
     - I'm not [farah](user_name)
     - different person
     - no that's wrong
-    - nope
     - not me
+    - different user
+    - I'm a different person
+    - not the same person
+    - different
+    - someone else
+    - I'm someone else
 
 - lookup: car_make
   examples: |

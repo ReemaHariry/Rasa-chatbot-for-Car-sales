@@ -4,6 +4,7 @@ from rasa_sdk.executor import CollectingDispatcher
 from rasa_sdk.events import SlotSet, ActiveLoop
 import pyodbc
 
+
 class ActionProvideCarPrice(Action):
     def name(self) -> str:
         return "action_provide_car_price"
@@ -11,26 +12,7 @@ class ActionProvideCarPrice(Action):
     def run(self, dispatcher, tracker, domain):
         events = []
         
-        latest_intent = tracker.latest_message.get('intent', {}).get('name')
-        user_name = tracker.get_slot("user_name")
-        
-        if latest_intent == "confirm_identity_yes":
-            dispatcher.utter_message(
-                text=f"✅ Thanks {user_name}, we've saved your details. Our team will contact you soon"
-            )
-            return events
-            
-        elif latest_intent == "confirm_identity_no":
-            dispatcher.utter_message(
-                text="Would you like to provide your contact information so that we may reach out to you with pricing details?"
-            )
-            events.extend([
-                SlotSet("user_name", None),
-                SlotSet("phone_number", None), 
-                SlotSet("email", None)
-            ])
-            return events
-        
+        # Handle entity extraction and slot setting
         entities = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
         
         current_car_make = tracker.get_slot('car_make')
@@ -60,6 +42,7 @@ class ActionProvideCarPrice(Action):
             car_make = current_car_make
             car_model = current_car_model
         
+        # Ask for missing info
         if not car_make:
             events.append(ActiveLoop("price_form"))
             return events
@@ -67,6 +50,7 @@ class ActionProvideCarPrice(Action):
             events.append(ActiveLoop("price_form"))  
             return events
 
+        # Database query
         try:
             connection = pyodbc.connect(
                 "DRIVER={SQL Anywhere 17};"
@@ -97,14 +81,13 @@ class ActionProvideCarPrice(Action):
             cursor.execute(query, (car_make, car_model))
             result = cursor.fetchall()
 
-            if user_name:
-                dispatcher.utter_message(
-                    text=f"Are you {user_name}?"
-                )
+            if result:
+                response = f"Here are the prices for {car_make} {car_model}:\n"
+                for row in result:
+                    response += f"- {row.price} {row.currency}\n"
+                dispatcher.utter_message(text=response)
             else:
-                dispatcher.utter_message(
-                    text="Would you like to provide your contact information so that we may reach out to you with pricing details?"
-                )
+                dispatcher.utter_message(text=f"I couldn't find pricing information for {car_make} {car_model}. Please contact our sales team for more details.")
 
             cursor.close()
             connection.close()

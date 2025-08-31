@@ -169,30 +169,43 @@ class ActionCompareCars(Action):
                 dispatcher.utter_message(text=f"Sorry, I couldn't find {car_make2} {car_model2} {car_category2} in our database.")
                 return [SlotSet("comparison_step", None)]
 
-            table_message = f"""
-🚗 **CAR COMPARISON TABLE**
+            comparison_message = f"""
+🚗 **CAR COMPARISON**
 
-| Specification | {car1_data[12]} {car1_data[13]} | {car2_data[12]} {car2_data[13]} |
-|---------------|---------------------|---------------------|
-| **Category** | {car1_data[11]} | {car2_data[11]} |
-| **Engine Capacity** | {car1_data[0]}L | {car2_data[0]}L |
-| **Cylinders** | {car1_data[1]} | {car2_data[1]} |
-| **Valves** | {car1_data[2]} | {car2_data[2]} |
-| **Horse Power** | {car1_data[3]} HP | {car2_data[3]} HP |
-| **Fuel Type** | {car1_data[4]} | {car2_data[4]} |
-| **Transmission** | {car1_data[5]} | {car2_data[5]} |
-| **Forward Gears** | {car1_data[6]} | {car2_data[6]} |
-| **Max Speed** | {car1_data[7]} km/h | {car2_data[7]} km/h |
-| **Acceleration (0-100)** | {car1_data[8]}s | {car2_data[8]}s |
-| **Passengers** | {car1_data[9]} | {car2_data[9]} |
-| **Max Load** | {car1_data[10]}kg | {car2_data[10]}kg |
+**{car1_data[12]} {car1_data[13]}**
+• Category: {car1_data[11]}
+• Engine Capacity: {car1_data[0]}L
+• Cylinders: {car1_data[1]}
+• Valves: {car1_data[2]}
+• Horse Power: {car1_data[3]} HP
+• Fuel Type: {car1_data[4]}
+• Transmission: {car1_data[5]}
+• Forward Gears: {car1_data[6]}
+• Max Speed: {car1_data[7]} km/h
+• Acceleration (0-100): {car1_data[8]}s
+• Passengers: {car1_data[9]}
+• Max Load: {car1_data[10]}kg
+
+**{car2_data[12]} {car2_data[13]}**
+• Category: {car2_data[11]}
+• Engine Capacity: {car2_data[0]}L
+• Cylinders: {car2_data[1]}
+• Valves: {car2_data[2]}
+• Horse Power: {car2_data[3]} HP
+• Fuel Type: {car2_data[4]}
+• Transmission: {car2_data[5]}
+• Forward Gears: {car2_data[6]}
+• Max Speed: {car2_data[7]} km/h
+• Acceleration (0-100): {car2_data[8]}s
+• Passengers: {car2_data[9]}
+• Max Load: {car2_data[10]}kg
 
 **Summary:**
 • Better Performance: {self._compare_performance(car1_data, car2_data)}
 • Better Efficiency: {self._compare_efficiency(car1_data, car2_data)}
             """
             
-            dispatcher.utter_message(text=table_message.strip())
+            dispatcher.utter_message(text=comparison_message.strip())
             
             cursor1.close()
             cursor2.close()

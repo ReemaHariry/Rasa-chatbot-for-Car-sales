@@ -201,6 +201,43 @@ nlu:
     - I want to see car specs comparison
     - compare car features
     - help me choose between cars
+
+- intent: provide_car_make2
+  examples: |
+    - [toyota](car_make2)
+    - [bmw](car_make2)
+    - [honda](car_make2)
+    - [kia](car_make2)
+    - [nissan](car_make2)
+    - [ford](car_make2)
+    - [audi](car_make2)
+    - [mercedes](car_make2)
+    - [hyundai](car_make2)
+    - [perodua](car_make2)
+
+- intent: provide_car_model2
+  examples: |
+    - [yaris](car_model2)
+    - [camry](car_model2)
+    - [civic](car_model2)
+    - [rio](car_model2)
+    - [sunny](car_model2)
+    - [focus](car_model2)
+    - [a4](car_model2)
+    - [c-class](car_model2)
+    - [elantra](car_model2)
+    - [bezza](car_model2)
+
+- intent: provide_car_category2
+  examples: |
+    - [sedan](car_category2)
+    - [suv](car_category2)
+    - [hatchback](car_category2)
+    - [12](car_category2)
+    - [luxury](car_category2)
+    - [compact](car_category2)
+    - [crossover](car_category2)
+    - [4x4](car_category2)
     
 - intent: affirm
   examples: |

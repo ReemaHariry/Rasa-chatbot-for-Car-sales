@@ -2,29 +2,10 @@ from typing import Any, Text, Dict, List
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
 import pyodbc
-from difflib import get_close_matches
 
 class ActionShowAvailableModels(Action):
     def name(self) -> Text:
         return "action_show_available_models"
-
-    def _fuzzy_match_car_make(self, user_input: str, valid_makes: List[str]) -> tuple:
-        """
-        Fuzzy match user input to valid car makes
-        Returns (matched_make, confidence_score, is_corrected)
-        """
-        user_input = user_input.strip().title()
-        
-        # Exact match
-        if user_input in valid_makes:
-            return user_input, 1.0, False
-        
-        # Fuzzy match
-        matches = get_close_matches(user_input, valid_makes, n=1, cutoff=0.6)
-        if matches:
-            return matches[0], 0.8, True
-        
-        return None, 0.0, False
 
     def run(self, 
             dispatcher: CollectingDispatcher,
@@ -37,34 +18,18 @@ class ActionShowAvailableModels(Action):
             dispatcher.utter_message(response="utter_ask_car_make")
             return []
         
-        # List of valid car makes (from your NLU data)
         valid_car_makes = [
             "Perodua", "Toyota", "Kia", "BMW", "Honda", "Hyundai", "Nissan", 
             "Jetour", "Opel", "Mercedes", "MG", "Chevrolet", "Audi", "Ford"
         ]
         
-        # Try fuzzy matching
-        matched_make, confidence, is_corrected = self._fuzzy_match_car_make(car_make, valid_car_makes)
+        car_make = car_make.strip().title()
         
-        if not matched_make:
-            # No match found, suggest similar options
-            suggestions = get_close_matches(car_make, valid_car_makes, n=3, cutoff=0.3)
-            if suggestions:
-                suggestion_text = ", ".join(suggestions)
-                dispatcher.utter_message(
-                    text=f"I couldn't find '{car_make}'. Did you mean one of these: {suggestion_text}?"
-                )
-            else:
-                dispatcher.utter_message(
-                    text=f"Sorry, I couldn't find any car make matching '{car_make}'. Please check the spelling and try again."
-                )
-            return []
-        
-        # If corrected, inform the user
-        if is_corrected:
+        if car_make not in valid_car_makes:
             dispatcher.utter_message(
-                text=f"I found results for '{matched_make}' (did you mean this instead of '{car_make}'?)"
+                text=f"Sorry, I couldn't find '{car_make}' in our database. Please check the spelling and try again."
             )
+            return []
         
         try:
             connection = pyodbc.connect(
@@ -95,7 +60,7 @@ class ActionShowAvailableModels(Action):
 
             """
             
-            cursor.execute(query, (matched_make,))
+            cursor.execute(query, (car_make,))
             results = cursor.fetchall()
             
              
@@ -103,10 +68,10 @@ class ActionShowAvailableModels(Action):
                 models = [f"- {row.model} (Category: {row.category})" for row in results]
                 model_list = "\n".join(models)
                 dispatcher.utter_message(
-                    text=f"The available models for {matched_make} are:\n{model_list}"
+                    text=f"The available models for {car_make} are:\n{model_list}"
                 )
             else:
-                dispatcher.utter_message(text=f"No models found for {matched_make}.")
+                dispatcher.utter_message(text=f"No models found for {car_make}.")
             
             cursor.close()
             connection.close()

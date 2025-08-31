@@ -45,6 +45,9 @@ class ActionSubmitCar1Form(Action):
         
         return [
             SlotSet("comparison_step", "car2"),
+            SlotSet("car_make2", None),
+            SlotSet("car_model2", None),
+            SlotSet("car_category2", None),
             FollowupAction("car2_form")
         ]
 
@@ -62,6 +65,11 @@ class ActionSubmitCar2Form(Action):
         car_model2 = tracker.get_slot("car_model2")
         car_category2 = tracker.get_slot("car_category2")
         
+        car_make1 = tracker.get_slot("car_make")
+        car_model1 = tracker.get_slot("car_model")
+        car_category1 = tracker.get_slot("car_category")
+        
+        print(f"DEBUG: Car 1 slots - Make: {car_make1}, Model: {car_model1}, Category: {car_category1}")
         print(f"DEBUG: Car 2 submitted - Make: {car_make2}, Model: {car_model2}, Category: {car_category2}")
         
         dispatcher.utter_message(text=f"Perfect! Second car: {car_make2} {car_model2} ({car_category2}). Let me compare these cars for you.")
@@ -200,7 +208,6 @@ class ActionCompareCars(Action):
         return [SlotSet("comparison_step", None)]
 
     def _compare_performance(self, car1_data, car2_data):
-        """Compare performance metrics"""
         car1_hp = float(car1_data[3] or 0)
         car2_hp = float(car2_data[3] or 0)
         car1_speed = float(car1_data[7] or 0)
@@ -214,7 +221,6 @@ class ActionCompareCars(Action):
             return "Similar performance"
 
     def _compare_efficiency(self, car1_data, car2_data):
-        """Compare fuel efficiency (smaller engine usually more efficient)"""
         car1_engine = float(car1_data[0] or 0)
         car2_engine = float(car2_data[0] or 0)
         

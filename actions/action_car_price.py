@@ -12,7 +12,6 @@ class ActionProvideCarPrice(Action):
     def run(self, dispatcher, tracker, domain):
         events = []
         
-        # Handle entity extraction and slot setting
         entities = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
         
         current_car_make = tracker.get_slot('car_make')
@@ -42,15 +41,12 @@ class ActionProvideCarPrice(Action):
             car_make = current_car_make
             car_model = current_car_model
         
-        # Ask for missing info
         if not car_make:
             events.append(ActiveLoop("price_form"))
             return events
         if not car_model:
             events.append(ActiveLoop("price_form"))  
             return events
-
-        # Database query
         try:
             connection = pyodbc.connect(
                 "DRIVER={SQL Anywhere 17};"

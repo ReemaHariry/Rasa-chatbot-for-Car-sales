@@ -16,6 +16,9 @@ intents:
   - provide_phone
   - provide_email
   - provide_car_model
+  - provide_car_make2
+  - provide_car_model2
+  - provide_car_category2
   - confirm_identity_yes    
   - confirm_identity_no
 

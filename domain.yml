@@ -19,7 +19,6 @@ intents:
   - confirm_identity_yes    
   - confirm_identity_no
 
-
 entities:
   - car_make
   - car_make2
@@ -32,7 +31,6 @@ entities:
   - car_category
   - car_category2
   - year
-  
 
 forms:
   test_drive_form:
@@ -42,12 +40,10 @@ forms:
       - user_name
       - phone_number
 
-
   price_form:
     required_slots:
       - car_make
       - car_model
-
 
   features_form:
     required_slots:
@@ -55,16 +51,19 @@ forms:
       - car_model
       - car_category
 
-  compare_cars_form:
+  car1_form:
     required_slots:
       - car_make
       - car_model
       - car_category
+
+  car2_form:
+    required_slots:
       - car_make2
       - car_model2
       - car_category2
 
-  user_info_form:
+  user_info_form:   
     required_slots:
       - user_name
       - phone_number
@@ -73,7 +72,7 @@ forms:
 slots:
   car_make:
     type: text
-    influence_conversation: true
+    influence_conversation: false
     mappings:
       - type: from_entity
         entity: car_make
@@ -85,26 +84,12 @@ slots:
             requested_slot: car_make
           - active_loop: test_drive_form
             requested_slot: car_make
-          - active_loop: compare_cars_form
+          - active_loop: car1_form
             requested_slot: car_make
-
-
-  car_make2:
-    type: text
-    influence_conversation: true
-    mappings:
-      - type: from_entity
-        entity: car_make2
-      - type: from_text
-        conditions:
-          - active_loop: compare_cars_form
-            requested_slot: car_make2
-
-
 
   car_model:
     type: text
-    influence_conversation: true
+    influence_conversation: false
     mappings:
       - type: from_entity
         entity: car_model
@@ -116,21 +101,60 @@ slots:
             requested_slot: car_model
           - active_loop: test_drive_form
             requested_slot: car_model
-          - active_loop: compare_cars_form
+          - active_loop: car1_form
             requested_slot: car_model
+
+  car_category:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: car_category
+      - type: from_text
+        conditions:
+          - active_loop: features_form
+            requested_slot: car_category
+          - active_loop: car1_form
+            requested_slot: car_category
+
+  car_make2:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: car_make2
+      - type: from_text
+        conditions:
+          - active_loop: car2_form
+            requested_slot: car_make2
 
   car_model2:
     type: text
-    influence_conversation: true
+    influence_conversation: false
     mappings:
       - type: from_entity
         entity: car_model2
       - type: from_text
         conditions:
-          - active_loop: compare_cars_form
+          - active_loop: car2_form
             requested_slot: car_model2
 
+  car_category2:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: car_category2
+      - type: from_text
+        conditions:
+          - active_loop: car2_form
+            requested_slot: car_category2
 
+  comparison_step:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
 
   user_name:
     type: text
@@ -169,31 +193,6 @@ slots:
           - active_loop: user_info_form
             requested_slot: email
 
-  car_category:
-    type: text
-    influence_conversation: true
-    mappings:
-      - type: from_entity
-        entity: car_category
-      - type: from_text
-        conditions:
-          - active_loop: features_form
-            requested_slot: car_category
-          - active_loop: compare_cars_form
-            requested_slot: car_category
-
-
-  car_category2:
-    type: text
-    influence_conversation: true
-    mappings:
-      - type: from_entity
-        entity: car_category2
-      - type: from_text
-        conditions:
-          - active_loop: compare_cars_form
-            requested_slot: car_category2
-
   date:
     type: text
     mappings:
@@ -205,7 +204,6 @@ slots:
     mappings:
       - type: custom
 
-  # NEW SLOT FOR USER CONFIRMATION
   awaiting_user_confirmation:
     type: bool
     initial_value: false
@@ -218,10 +216,12 @@ actions:
   - action_provide_car_price 
   - action_schedule_test_drive
   - action_provide_car_features
+  - action_start_car_comparison
+  - action_submit_car1_form
+  - action_submit_car2_form
   - action_compare_cars
   - action_save_user_info
   - action_handle_user_confirmation
-
 
 responses:  
   utter_greet:
@@ -234,27 +234,25 @@ responses:
   - text: "I am a bot, powered by Rasa."
 
   utter_ask_car_make:
-  - text: "Which car make are you interested in?"
+  - text: "What is the make of the first car you want to compare?"
 
   utter_ask_car_model:
-  - text: "Which car model are you interested in?"
+  - text: "What is the model of the first car?"
 
+  utter_ask_car_category:
+  - text: "What is the category of the first car?"
 
   utter_ask_car_make2:
-  - text: "What is the make of the second car?"
+  - text: "What is the make of the second car you want to compare?"
 
   utter_ask_car_model2:
   - text: "What is the model of the second car?"
 
+  utter_ask_car_category2:
+  - text: "What is the category of the second car?"
 
   utter_dealership_info:
   - text: "We're located at Smart Village. We're open Sunday to Thursday 9 AM - 6 PM."
-
-  utter_ask_car_category:
-  - text: "What is the Category of car are you looking for?"
-
-  utter_ask_car_category2:
-  - text: "What is the Category for the second car?"
 
   utter_features_not_found:
   - text: "I couldn't find the specific vehicle features. Let me help you find what's available."

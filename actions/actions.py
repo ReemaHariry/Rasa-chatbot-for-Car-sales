@@ -9,6 +9,9 @@ from .action_car_price import ActionProvideCarPrice
 from .action_car_features import ActionCarFeatures
 from .action_schedule_test_drive import ActionScheduleTestDrive
 from .action_compare_cars import ActionCompareCars
+from .action_compare_cars import ActionStartCarComparison 
+from .action_compare_cars import ActionSubmitCar1Form
+from .action_compare_cars import ActionSubmitCar2Form
 from .action_save_user_info import ActionSaveInfo
 
 __all__ = [
@@ -17,6 +20,9 @@ __all__ = [
     'ActionCarFeatures',
     'ActionScheduleTestDrive',
     'ActionCompareCars',
-    'ActionSaveInfo'
+    'ActionSaveInfo',
+    'ActionStartCarComparison',
+    'ActionSubmitCar1Form',
+    'ActionSubmitCar2Form'
     ]
 

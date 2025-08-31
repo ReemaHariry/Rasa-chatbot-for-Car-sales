@@ -1,101 +1,96 @@
 from typing import Any, Text, Dict, List
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
-from rasa_sdk.events import SlotSet, ActiveLoop
+from rasa_sdk.events import SlotSet, FollowupAction
 import pyodbc
-import logging
 
-logger = logging.getLogger(__name__)
+
+class ActionStartCarComparison(Action):
+    
+    def name(self) -> Text:
+        return "action_start_car_comparison"
+
+    def run(self, dispatcher: CollectingDispatcher,
+            tracker: Tracker,
+            domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
+        
+        return [
+            SlotSet("car_make", None),
+            SlotSet("car_model", None), 
+            SlotSet("car_category", None),
+            SlotSet("car_make2", None),
+            SlotSet("car_model2", None),
+            SlotSet("car_category2", None),
+            SlotSet("comparison_step", "car1"),
+            FollowupAction("car1_form")
+        ]
+
+
+class ActionSubmitCar1Form(Action):
+    
+    def name(self) -> Text:
+        return "action_submit_car1_form"
+
+    def run(self, dispatcher: CollectingDispatcher,
+            tracker: Tracker,
+            domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
+        
+        car_make = tracker.get_slot("car_make")
+        car_model = tracker.get_slot("car_model")
+        car_category = tracker.get_slot("car_category")
+        
+        print(f"DEBUG: Car 1 submitted - Make: {car_make}, Model: {car_model}, Category: {car_category}")
+        
+        dispatcher.utter_message(text=f"Great! I have the first car: {car_make} {car_model} ({car_category}). Now let's get the second car details.")
+        
+        return [
+            SlotSet("comparison_step", "car2"),
+            FollowupAction("car2_form")
+        ]
+
+
+class ActionSubmitCar2Form(Action):
+    
+    def name(self) -> Text:
+        return "action_submit_car2_form"
+
+    def run(self, dispatcher: CollectingDispatcher,
+            tracker: Tracker,
+            domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
+        
+        car_make2 = tracker.get_slot("car_make2")
+        car_model2 = tracker.get_slot("car_model2")
+        car_category2 = tracker.get_slot("car_category2")
+        
+        print(f"DEBUG: Car 2 submitted - Make: {car_make2}, Model: {car_model2}, Category: {car_category2}")
+        
+        dispatcher.utter_message(text=f"Perfect! Second car: {car_make2} {car_model2} ({car_category2}). Let me compare these cars for you.")
+        
+        return [
+            SlotSet("comparison_step", "compare"),
+            FollowupAction("action_compare_cars")
+        ]
+
 
 class ActionCompareCars(Action):
-    def name(self) -> str:
+    
+    def name(self) -> Text:
         return "action_compare_cars"
 
-    def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-        events = []
-
-        entities = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
-
-        current_make = tracker.get_slot("car_make")
-        current_model = tracker.get_slot("car_model")
-        current_category = tracker.get_slot("car_category")
-
-        current_make2 = tracker.get_slot("car_make2")
-        current_model2 = tracker.get_slot("car_model2")
-        current_category2 = tracker.get_slot("car_category2")
-
-        new_make = entities.get("car_make")
-        new_model = entities.get("car_model")
-        new_category = entities.get("car_category")
-
-        new_make2 = entities.get("car_make2")
-        new_model2 = entities.get("car_model2")
-        new_category2 = entities.get("car_category2")
-
-        logger.info(f"Entities found: {entities}")
-        logger.info(f"Current slots - Make: {current_make}, Model: {current_model}, Category: {current_category}")
-        logger.info(f"Current slots - Make2: {current_make2}, Model2: {current_model2}, Category2: {current_category2}")
-
-        # FIRST CAR
-        if new_make and new_model and new_category:
-            events.append(SlotSet("car_make", new_make))
-            events.append(SlotSet("car_model", new_model))
-            events.append(SlotSet("car_category", new_category))
-            car_make = new_make
-            car_model = new_model
-            car_category = new_category
-
-        elif new_make and not new_model and not new_category:
-            events.append(SlotSet("car_make", new_make))
-            events.append(SlotSet("car_model", None))
-            events.append(SlotSet("car_category", None))
-            car_make = new_make
-            car_model = None
-            car_category = None
-
-        elif new_model and not new_make and not new_category:
-            events.append(SlotSet("car_model", new_model))
-            events.append(SlotSet("car_category", None))
-            car_make = current_make
-            car_model = new_model
-            car_category = None
-
-        else:
-            car_make, car_model, car_category = current_make, current_model, current_category
-
-        # SECOND CAR
-        if new_make2 and new_model2 and new_category2:
-            events.append(SlotSet("car_make2", new_make2))
-            events.append(SlotSet("car_model2", new_model2))
-            events.append(SlotSet("car_category2", new_category2))
-            car_make2 = new_make2
-            car_model2 = new_model2
-            car_category2 = new_category2
-
-        elif new_make2 and not new_model2 and not new_category2:
-            events.append(SlotSet("car_make2", new_make2))
-            events.append(SlotSet("car_model2", None))
-            events.append(SlotSet("car_category2", None))
-            car_make2 = new_make2
-            car_model2 = None
-            car_category2 = None
-
-        elif new_model2 and not new_make2 and not new_category2:
-            events.append(SlotSet("car_model2", new_model2))
-            events.append(SlotSet("car_category2", None))
-            car_make2, car_model2, car_category2 = current_make2, new_model2, None
-
-        else:
-            car_make2, car_model2, car_category2 = current_make2, current_model2, current_category2
-
-        # Missing slot checks
-        if not car_make or not car_model or not car_category:
-            events.append(ActiveLoop("compare_cars_form"))
-            return events
-        if not car_make2 or not car_model2 or not car_category2:
-            events.append(ActiveLoop("compare_cars_form"))
-            return events
-
+    def run(self, dispatcher: CollectingDispatcher,
+            tracker: Tracker,
+            domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
+        
+        car_make = tracker.get_slot("car_make")
+        car_model = tracker.get_slot("car_model")
+        car_category = tracker.get_slot("car_category")
+        car_make2 = tracker.get_slot("car_make2")
+        car_model2 = tracker.get_slot("car_model2")
+        car_category2 = tracker.get_slot("car_category2")
+        
+        print(f"DEBUG: SLOTS - Car 1: {car_make} {car_model} {car_category}")
+        print(f"DEBUG: SLOTS - Car 2: {car_make2} {car_model2} {car_category2}")
+        
         connection = None
         try:
             connection = pyodbc.connect(
@@ -106,9 +101,6 @@ class ActionCompareCars(Action):
                 "PWD=scw@ch;"
                 "LINKS=TCPIP(HOST=38.242.217.245;PORT=2638);"
             )
-            cursor = connection.cursor()
-
-            print(f"DEBUG: Comparing cars - Make1: {car_make}, Model1: {car_model}, Make2: {car_make2}, Model2: {car_model2}")
 
             query = '''
                 SELECT 
@@ -138,60 +130,97 @@ class ActionCompareCars(Action):
                     LOWER(mk.make_description_e) LIKE LOWER(?)
                     AND LOWER(vm.model_description_e) LIKE LOWER(?)
                     AND LOWER(cat.CategoryType) LIKE LOWER(?)
-
             '''
 
-            cursor.execute(query, (f"%{car_make}%", f"%{car_model}%", f"%{car_category}%"))
-            results1 = cursor.fetchone()
+            cursor1 = connection.cursor()
+            cursor2 = connection.cursor()
+
+            print(f"DEBUG: Searching Car 1 with: {car_make}, {car_model}, {car_category}")
+            cursor1.execute(query, (f"%{car_make}%", f"%{car_model}%", f"%{car_category}%"))
+            car1_data = cursor1.fetchone()
             
+            print(f"DEBUG: Searching Car 2 with: {car_make2}, {car_model2}, {car_category2}")
+            cursor2.execute(query, (f"%{car_make2}%", f"%{car_model2}%", f"%{car_category2}%"))
+            car2_data = cursor2.fetchone()
+            
+            if car1_data:
+                print(f"DEBUG: Car 1 found: {car1_data[12]} {car1_data[13]} ({car1_data[11]})")
+            else:
+                print("DEBUG: Car 1 NOT found")
+                
+            if car2_data:
+                print(f"DEBUG: Car 2 found: {car2_data[12]} {car2_data[13]} ({car2_data[11]})")
+            else:
+                print("DEBUG: Car 2 NOT found")
+            
+            if not car1_data:
+                dispatcher.utter_message(text=f"Sorry, I couldn't find {car_make} {car_model} {car_category} in our database.")
+                return [SlotSet("comparison_step", None)]
+                
+            if not car2_data:
+                dispatcher.utter_message(text=f"Sorry, I couldn't find {car_make2} {car_model2} {car_category2} in our database.")
+                return [SlotSet("comparison_step", None)]
 
-            cursor.execute(query, (f"%{car_make2}%", f"%{car_model2}%", f"%{car_category2}%"))
-            results2 = cursor.fetchone()
+            table_message = f"""
+🚗 **CAR COMPARISON TABLE**
 
-            results = [r for r in (results1, results2) if r]
+| Specification | {car1_data[12]} {car1_data[13]} | {car2_data[12]} {car2_data[13]} |
+|---------------|---------------------|---------------------|
+| **Category** | {car1_data[11]} | {car2_data[11]} |
+| **Engine Capacity** | {car1_data[0]}L | {car2_data[0]}L |
+| **Cylinders** | {car1_data[1]} | {car2_data[1]} |
+| **Valves** | {car1_data[2]} | {car2_data[2]} |
+| **Horse Power** | {car1_data[3]} HP | {car2_data[3]} HP |
+| **Fuel Type** | {car1_data[4]} | {car2_data[4]} |
+| **Transmission** | {car1_data[5]} | {car2_data[5]} |
+| **Forward Gears** | {car1_data[6]} | {car2_data[6]} |
+| **Max Speed** | {car1_data[7]} km/h | {car2_data[7]} km/h |
+| **Acceleration (0-100)** | {car1_data[8]}s | {car2_data[8]}s |
+| **Passengers** | {car1_data[9]} | {car2_data[9]} |
+| **Max Load** | {car1_data[10]}kg | {car2_data[10]}kg |
 
-            if len(results) < 2:
-                dispatcher.utter_message(text="Sorry, I couldn't find data for one or both cars.")
-                return events
-
-            def features_of_car(value, unit="", default="Not specified"):
-                return f"{value}{unit}" if value not in [None, '', 'NULL', 0] else default
-
-            messages = []
-            for i, row in enumerate(results, 1):
-                car_info = (
-                    f"Car {i}: {row.make} {row.model}\n"
-                    f"- Engine Capacity: {features_of_car(row.engine_capacity)}\n"
-                    f"- Cylinders: {features_of_car(row.no_cylinders)}\n"
-                    f"- Valves: {features_of_car(row.no_valves)}\n"
-                    f"- Forward Gears: {features_of_car(row.no_forward_gear)}\n"
-                    f"- Horse Power: {features_of_car(row.horse_power)}\n"
-                    f"- Fuel Type: {features_of_car(row.fuel_type)}\n"
-                    f"- Gearbox Type: {features_of_car(row.gearbox_type)}\n"
-                    f"- Max Speed: {features_of_car(row.maximum_speed)}\n"
-                    f"- Acceleration: {features_of_car(row.acceleration)}\n"
-                    f"- Passenger Capacity: {features_of_car(row.passenger_no)}\n"
-                    f"- Max Load: {features_of_car(row.max_load)}\n"
-                )
-                messages.append(car_info)
-
-            comparison_text = "\n\n".join(messages)
-            dispatcher.utter_message(text=f"Here's a comparison of the two cars:\n\n{comparison_text}")
-
-
-        except pyodbc.Error as e:
-            error_details = str(e).replace('\n', ' ')
-            logger.error(f"Database Error: {error_details}")
-            dispatcher.utter_message(
-                text="Sorry, I'm having trouble accessing the vehicle information right now. Please try again later."
-            )
+**Summary:**
+• Better Performance: {self._compare_performance(car1_data, car2_data)}
+• Better Efficiency: {self._compare_efficiency(car1_data, car2_data)}
+            """
+            
+            dispatcher.utter_message(text=table_message.strip())
+            
+            cursor1.close()
+            cursor2.close()
+            
         except Exception as e:
-            logger.error(f"Unexpected error: {str(e)}")
-            dispatcher.utter_message(
-                text="Sorry, something went wrong while retrieving the vehicle features. Please try again."
-            )
-
+            print(f"Database error: {e}")
+            dispatcher.utter_message(text="Sorry, I'm having trouble accessing the car database right now. Please try again later.")
+            
         finally:
             if connection:
                 connection.close()
-        return events
+        
+        return [SlotSet("comparison_step", None)]
+
+    def _compare_performance(self, car1_data, car2_data):
+        """Compare performance metrics"""
+        car1_hp = float(car1_data[3] or 0)
+        car2_hp = float(car2_data[3] or 0)
+        car1_speed = float(car1_data[7] or 0)
+        car2_speed = float(car2_data[7] or 0)
+        
+        if car1_hp > car2_hp and car1_speed > car2_speed:
+            return f"{car1_data[12]} {car1_data[13]}"
+        elif car2_hp > car1_hp and car2_speed > car1_speed:
+            return f"{car2_data[12]} {car2_data[13]}"
+        else:
+            return "Similar performance"
+
+    def _compare_efficiency(self, car1_data, car2_data):
+        """Compare fuel efficiency (smaller engine usually more efficient)"""
+        car1_engine = float(car1_data[0] or 0)
+        car2_engine = float(car2_data[0] or 0)
+        
+        if car1_engine < car2_engine:
+            return f"{car1_data[12]} {car1_data[13]} (smaller engine)"
+        elif car2_engine < car1_engine:
+            return f"{car2_data[12]} {car2_data[13]} (smaller engine)"
+        else:
+            return "Similar efficiency"

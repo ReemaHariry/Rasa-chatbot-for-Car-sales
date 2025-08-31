@@ -14,16 +14,13 @@ class ActionProvideCarPrice(Action):
         latest_intent = tracker.latest_message.get('intent', {}).get('name')
         user_name = tracker.get_slot("user_name")
         
-        # Handle user identity confirmation
         if latest_intent == "confirm_identity_yes":
-            # User confirmed they are the same person
             dispatcher.utter_message(
                 text=f"✅ Thanks {user_name}, we've saved your details. Our team will contact you soon"
             )
             return events
             
         elif latest_intent == "confirm_identity_no":
-            # User is different, clear info and ask for new contact
             dispatcher.utter_message(
                 text="Would you like to provide your contact information so that we may reach out to you with pricing details?"
             )
@@ -34,7 +31,6 @@ class ActionProvideCarPrice(Action):
             ])
             return events
         
-        # Handle entity extraction and slot setting
         entities = {e['entity']: e['value'] for e in tracker.latest_message.get('entities', [])}
         
         current_car_make = tracker.get_slot('car_make')
@@ -101,14 +97,11 @@ class ActionProvideCarPrice(Action):
             cursor.execute(query, (car_make, car_model))
             result = cursor.fetchall()
 
-            # Check if user info already exists
             if user_name:
-                # User info exists, ask for confirmation
                 dispatcher.utter_message(
                     text=f"Are you {user_name}?"
                 )
             else:
-                # No user info, ask if they want to provide contact details
                 dispatcher.utter_message(
                     text="Would you like to provide your contact information so that we may reach out to you with pricing details?"
                 )

@@ -168,29 +168,27 @@ nlu:
 
 - intent: car_comparison
   examples: |
-    - Compare [Toyota](car_make) [Corolla](car_model) [sedan](car_category) and [Honda](car_make2) [Civic](car_model2) [sedan](car_category2)
-    - Which is better: [BMW](car_make) [X5](car_model) [SUV](car_category) or [Audi](car_make2) [Q7](car_model2) [SUV](car_category2)?
-    - Show me the difference between [Hyundai](car_make) [Elantra](car_model) [sedan](car_category) and [Nissan](car_make2) [Sentra](car_model2) [sedan](car_category2)
-    - Compare [Kia](car_make) [Sportage](car_model) [SUV](car_category) vs [Hyundai](car_make2) [Tucson](car_model2) [SUV](car_category2)
-    - I want to compare [Ford](car_make) [Focus](car_model) [hatchback](car_category) and [Chevrolet](car_make2) [Cruze](car_model2) [sedan](car_category2)
-    - Show me a comparison between [Mazda](car_make) [3](car_model) [sedan](car_category) and [Toyota](car_make2) [Camry](car_model2) [sedan](car_category2)
-    - What’s the difference between [Jeep](car_make) [Compass](car_model) [SUV](car_category) and [Honda](car_make2) [CR-V](car_model2) [SUV](car_category2)?
-    - Tell me how [Tesla](car_make) [Model 3](car_model) [sedan](car_category) compares to [BMW](car_make2) [3 Series](car_model2) [sedan](car_category2)
-    - Compare specs for [Mercedes](car_make) [C-Class](car_model) [sedan](car_category) and [Audi](car_make2) [A4](car_model2) [sedan](car_category2)
-    - Compare features of [Toyota](car_make) [Yaris](car_model) [hatchback](car_category) and [Nissan](car_make2) [Versa](car_model2) [sedan](car_category2)
-    - Which one should I choose: [Subaru](car_make) [Forester](car_model) [SUV](car_category) or [Honda](car_make2) [Pilot](car_model2) [SUV](car_category2)?
-    - Compare prices and specs of [Hyundai](car_make) [Accent](car_model) [sedan](car_category) and [Ford](car_make2) [Fiesta](car_model2) [hatchback](car_category2)
-    - Can you compare [Volkswagen](car_make) [Golf](car_model) [hatchback](car_category) and [Toyota](car_make2) [Corolla](car_model2) [sedan](car_category2)?
-    - I need a comparison between [Honda](car_make) [Accord](car_model) [sedan](car_category) and [Hyundai](car_make2) [Sonata](car_model2) [sedan](car_category2)
-    - What are the differences between [Toyota](car_make) [Highlander](car_model) [SUV](car_category) and [Ford](car_make2) [Explorer](car_model2) [SUV](car_category2)?
-    - Compare [Chevrolet](car_make) [Malibu](car_model) [sedan](car_category) and [Kia](car_make2) [Optima](car_model2) [sedan](car_category2)
-    - Which is better: [Honda](car_make) [Civic](car_model) [sedan](car_category) or [Mazda](car_make2) [3](car_model2) [sedan](car_category2)?
-    - Show me the specs for [Toyota](car_make) [Camry](car_model) [sedan](car_category) vs [Nissan](car_make2) [Altima](car_model2) [sedan](car_category2)
-    - Compare [Hyundai](car_make) [Sonata](car_model) [sedan](car_category) and [Ford](car_make2) [Fusion](car_model2) [sedan](car_category2)
-    - What’s the difference between [BMW](car_make) [5 Series](car_model) [sedan](car_category) and [Mercedes](car_make2) [E-Class](car_model2) [sedan](car_category2)?
-    - What's the comparison between it and [BMW](car_make2) [X6](car_model2) [SUV](car_category2)
-    - compare between it and between the [Toyota](car_make2) [Camry](car_model2) [sedan](car_category2)
-
+    - i want to make a comparison
+    - compare cars
+    - I want to compare two cars
+    - comparison between cars
+    - can you compare cars for me
+    - help me compare vehicles
+    - I need a car comparison
+    - show me car comparison
+    - compare two vehicles
+    - I want to see the difference between cars
+    - car comparison
+    - compare vehicles
+    - vehicle comparison
+    - let me compare cars
+    - I'd like to compare some cars
+    - can you help me compare cars
+    - show me the differences between cars
+    - I want to see car specs comparison
+    - compare car features
+    - help me choose between cars
+    
 - intent: affirm
   examples: |
     - yes

@@ -4,13 +4,13 @@ rules:
 
 - rule: Say goodbye anytime the user says goodbye
   steps:
-  - intent: goodbye
-  - action: utter_goodbye
+    - intent: goodbye
+    - action: utter_goodbye
 
 - rule: Say 'I am a bot' anytime the user challenges
   steps:
-  - intent: bot_challenge
-  - action: utter_iamabot
+    - intent: bot_challenge
+    - action: utter_iamabot
 
 # FORM ACTIVATION RULES
 - rule: activate price form
@@ -31,24 +31,7 @@ rules:
     - action: test_drive_form
     - active_loop: test_drive_form
 
-- rule: activate car comparison form
-  steps:
-    - intent: car_comparison
-    - action: compare_cars_form
-    - active_loop: compare_cars_form
-
-# USER IDENTITY CONFIRMATION RULES (NEW INTENTS)
-- rule: user confirms identity
-  steps:
-    - intent: confirm_identity_yes
-    - action: action_provide_car_price
-
-- rule: user denies identity  
-  steps:
-    - intent: confirm_identity_no
-    - action: action_provide_car_price
-
-# CONTACT INFO COLLECTION RULES
+# SIMPLE CONTACT INFO COLLECTION RULES
 - rule: activate user info form when user wants to provide info
   steps:
     - intent: affirm
@@ -59,7 +42,7 @@ rules:
   steps:
     - intent: deny
     - action: utter_no_problem
-    
+      
 # FORM SUBMISSION RULES
 - rule: submit user info form
   condition:
@@ -93,10 +76,24 @@ rules:
     - active_loop: null
     - action: action_provide_car_features
 
-- rule: submit car comparison form
-  condition:
-    - active_loop: compare_cars_form
+# CAR COMPARISON RULES
+- rule: Start car comparison
   steps:
-    - action: compare_cars_form
-    - active_loop: null
-    - action: action_compare_cars
+  - intent: car_comparison
+  - action: action_start_car_comparison
+
+- rule: Submit car1 form
+  condition:
+  - active_loop: car1_form
+  steps:
+  - action: car1_form
+  - active_loop: null
+  - action: action_submit_car1_form
+
+- rule: Submit car2 form  
+  condition:
+  - active_loop: car2_form
+  steps:
+  - action: car2_form
+  - active_loop: null
+  - action: action_submit_car2_form
